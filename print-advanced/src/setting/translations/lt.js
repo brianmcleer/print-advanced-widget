@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Dar nėra maketų. Importuoti iš ArcGIS Pro eksportuotą .pagx (pasidalinti išdėstymą kaip išdėstymo failą).",
         editLayout: "Maketas",
         layoutSection: "Pasirinktas išdėstymas",
-        name: "Pavadinimas rodymui",
+        name: "Rodyti pavadinimą",
         source: "Šaltinis",
         elements: "elementai",
         captureSection: "Žemėlapio fiksavimas",

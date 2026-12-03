@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Δεν υπάρχουν διατάξεις ακόμα. Εισαγωγή ενός .pagx που εξάγεται από το ArcGIS Pro (μερισμός της διάταξης ως αρχείο διάταξης).",
         editLayout: "Διάταξη",
         layoutSection: "Επιλεγμένη διάταξη",
-        name: "Εμφανιζόμενο όνομα",
+        name: "Όνομα εμφάνισης",
         source: "Πηγή",
         elements: "στοιχεία",
         captureSection: "Λήψη χάρτη",

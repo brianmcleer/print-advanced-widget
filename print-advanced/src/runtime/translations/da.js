@@ -300,7 +300,7 @@ System.register([], function (e) {
         gridLabelBold: "Fed etiket",
         gridLabelHalo: "Etiket halo",
         gridHaloColor: "Ringfarve",
-        gridLabelPosRt: "Mærkets placering",
+        gridLabelPosRt: "Etiket-position",
         gridPosInside: "Inde i kortet",
         gridPosOutside: "Uden for kortet",
         gridLabelEdges: "Mærkets sider",

@@ -300,7 +300,7 @@ System.register([], function (e) {
         gridLabelBold: "Смелые этикетки",
         gridLabelHalo: "Ярлык гало",
         gridHaloColor: "Цвет гало",
-        gridLabelPosRt: "Положение этикетки",
+        gridLabelPosRt: "Положение надписи",
         gridPosInside: "Внутри карты",
         gridPosOutside: "За пределами карты",
         gridLabelEdges: "Маркировка сторон",

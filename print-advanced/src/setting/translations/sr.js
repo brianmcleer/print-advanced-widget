@@ -304,7 +304,7 @@ System.register([], function (e) {
         legendMaxItems: "Max legendarni predmeti",
         uiLetterAnsiALandscapeA4Landscape: "Slovo-ansi-a-landscape, a4-landscape, samo mapa-",
         uiIn: "u ·",
-        uiNone: "Nijedan",
+        uiNone: "ništa",
         uiAutoGraphicsCardLimit: "Auto (grafičko ograničenje kartica)",
         uiSansSerifHelveticaArial: "Sans-serif (Helvetica / Arial)",
         uiSerifTimes: "Serif (Times)",

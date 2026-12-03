@@ -494,14 +494,14 @@
       },
       "locales": {
         "ar": {
-          "file": "acde4a60388d",
+          "file": "7e16870cabbb",
           "counts": {
-            "esri": 77,
-            "esri-check": 1,
+            "esri": 74,
+            "esri-check": 2,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -525,6 +525,11 @@
               "t": "عنوان خريطة",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "اسم الملف",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -635,6 +640,11 @@
               "t": "QR code",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "الخريطة فقط",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "ويتوقف العرض الأولي للصفحة بينما توضع سلسلة من الخرائط؛ وتظهر صفحات السلسلة على الخريطة بدلا من ذلك.",
@@ -1661,6 +1671,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "خطوط",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "سحب",
               "src": "machine",
@@ -1750,11 +1765,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "موقع لابل",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "داخل الخريطة",
@@ -2544,14 +2554,14 @@
           }
         },
         "bg": {
-          "file": "7c5b98ca8054",
+          "file": "99ed08f7ab9c",
           "counts": {
             "esri": 75,
-            "esri-check": 4,
+            "esri-check": 2,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -2575,6 +2585,11 @@
               "t": "Заглавие на картата",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Име на файл",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -2680,6 +2695,11 @@
               "t": "Преглед",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "само карта",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Преглед на страницата е пауза, докато се създава серия от карти; страниците на серията показват на картата вместо това.",
@@ -3711,6 +3731,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Линии",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Показване като",
               "src": "machine",
@@ -3800,11 +3825,6 @@
               "t": "Етикетен ореол",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Местоположение на етикета",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Вътре в картата",
@@ -4589,14 +4609,14 @@
           }
         },
         "bs": {
-          "file": "b895961d1a09",
+          "file": "5b83c752e6ce",
           "counts": {
-            "esri": 77,
-            "esri-check": 0,
+            "esri": 74,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -4620,6 +4640,11 @@
               "t": "Naslov mape",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokeni: {title} {date}",
@@ -4725,6 +4750,11 @@
               "t": "Pregled",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Samo mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Pregled stranice je pauziran dok je serija mapa postavljena; stranice serije se umjesto toga prikazuju na mapi.",
@@ -5756,6 +5786,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linije",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Crtaj kao",
               "src": "machine",
@@ -5850,11 +5885,6 @@
               "t": "_Označi kao...",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Pozicija oznake",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Unutar mape",
@@ -6644,14 +6674,14 @@
           }
         },
         "ca": {
-          "file": "49d1e43eaa78",
+          "file": "277ff697ddf3",
           "counts": {
-            "esri": 76,
-            "esri-check": 1,
+            "esri": 73,
+            "esri-check": 2,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 340,
+            "machine": 342,
             "stale": 0,
             "missing": 0
           },
@@ -6675,6 +6705,11 @@
               "t": "Títol del mapa",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nom de fitxer",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Senyals: {title} {date}",
@@ -6780,6 +6815,11 @@
               "t": "Resum",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Només mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "La vista prèvia de pàgina està pausada mentre s' estableix una sèrie de mapes; les pàgines sèries apareixen en el mapa.",
@@ -7811,6 +7851,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Línies",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Dibuixa com a",
               "src": "machine",
@@ -7905,11 +7950,6 @@
               "t": "Etiqueta halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posició de l' etiqueta",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Dins del mapa",
@@ -8699,14 +8739,14 @@
           }
         },
         "cs": {
-          "file": "6d5485819740",
+          "file": "644b08cc3138",
           "counts": {
-            "esri": 76,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -8730,6 +8770,11 @@
               "t": "Název mapy",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Název souboru",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -8835,6 +8880,11 @@
               "t": "Přehled",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "pouze mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Náhled stránky je zastaven, když je nastavena řada map; stránky řady ukazují na mapě místo.",
@@ -9866,6 +9916,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Řádky",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Kreslit jako",
               "src": "machine",
@@ -9960,11 +10015,6 @@
               "t": "Štítek Halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Poloha štítku",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Uvnitř mapy",
@@ -10754,14 +10804,14 @@
           }
         },
         "da": {
-          "file": "b49a672c0fd3",
+          "file": "c04f2ab179f7",
           "counts": {
-            "esri": 72,
-            "esri-check": 3,
+            "esri": 68,
+            "esri-check": 5,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 342,
+            "machine": 344,
             "stale": 0,
             "missing": 0
           },
@@ -10790,6 +10840,11 @@
               "t": "Korttitel",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Filnavn",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -10895,6 +10950,11 @@
               "t": "Oversigt",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Kun kort",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Page preview er sat på pause, mens en kortserie er sat op; seriesiderne vises på kortet i stedet.",
@@ -11931,6 +11991,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linjer",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Tegn som",
               "src": "machine",
@@ -12025,11 +12090,6 @@
               "t": "Etiket halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Mærkets placering",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Inde i kortet",
@@ -12819,14 +12879,14 @@
           }
         },
         "de": {
-          "file": "2e3474436a7e",
+          "file": "cfb1e2484fa2",
           "counts": {
-            "esri": 72,
-            "esri-check": 4,
+            "esri": 74,
+            "esri-check": 0,
             "community": 0,
             "manual": 67,
             "existing": 0,
-            "machine": 342,
+            "machine": 344,
             "stale": 0,
             "missing": 0
           },
@@ -12855,6 +12915,11 @@
               "t": "Kartentitel",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Dateiname",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Zeichen: {title} {date}",
@@ -12960,6 +13025,11 @@
               "t": "Übersicht",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "nur Karte",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Die Seitenvorschau wird angehalten, während eine Kartenserie eingerichtet wird; die Serienseiten werden stattdessen auf der Karte angezeigt.",
@@ -13996,6 +14066,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Leitungen",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Zeichnung als",
               "src": "machine",
@@ -14085,11 +14160,6 @@
               "t": "Etikettenhallo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Position des Etiketts",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Innerhalb der Karte",
@@ -14879,14 +14949,14 @@
           }
         },
         "el": {
-          "file": "da5be3f60f04",
+          "file": "435da7009e86",
           "counts": {
-            "esri": 75,
-            "esri-check": 4,
+            "esri": 72,
+            "esri-check": 5,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -14910,6 +14980,11 @@
               "t": "Τίτλος χάρτη",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Όνομα αρχείου",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Ένδειξη: {title} {date}",
@@ -15015,6 +15090,11 @@
               "t": "Επισκόπηση",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "χάρτης μόνο",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Η προεπισκόπηση σελίδας διακόπτεται κατά τη διάρκεια της δημιουργίας μιας σειράς χαρτών.",
@@ -16046,6 +16126,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Γραμμές",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Σχεδίαση ως",
               "src": "machine",
@@ -16135,11 +16220,6 @@
               "t": "Ετικέτα φωτοστέφανο",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Θέση επισήμανσης",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Μέσα στο χάρτη",
@@ -16924,14 +17004,14 @@
           }
         },
         "es": {
-          "file": "ba3bd989d8a5",
+          "file": "aa59398a0365",
           "counts": {
-            "esri": 74,
-            "esri-check": 5,
+            "esri": 73,
+            "esri-check": 4,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -16955,6 +17035,11 @@
               "t": "Título del mapa",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nombre del archivo",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -17060,6 +17145,11 @@
               "t": "Sinopsis",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "mapa sólo",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "La vista previa de página se pausa mientras se establece una serie de mapas; las páginas de serie muestran en el mapa en su lugar.",
@@ -18091,6 +18181,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Líneas",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Dibuja como",
               "src": "machine",
@@ -18180,11 +18275,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posición de etiqueta",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Dentro del mapa",
@@ -18969,14 +19059,14 @@
           }
         },
         "et": {
-          "file": "51ef850979ea",
+          "file": "a47068351dca",
           "counts": {
-            "esri": 69,
-            "esri-check": 8,
+            "esri": 68,
+            "esri-check": 7,
             "community": 0,
             "manual": 71,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -19000,6 +19090,11 @@
               "t": "Kaardi pealkiri",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Faili nimi",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -19105,6 +19200,11 @@
               "t": "Ülevaade",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "ainult",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Lehekülje eelvaatlus on kaardiseeria seadistamise ajal peatatud; seerialehed kuvatakse hoopis kaardil.",
@@ -20141,6 +20241,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Liinid",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Joonista",
               "src": "machine",
@@ -20230,11 +20335,6 @@
               "t": "Sildi halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Sildi asukoht",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Kaardi sees",
@@ -21024,14 +21124,14 @@
           }
         },
         "fi": {
-          "file": "0bca8ff89dcf",
+          "file": "f1b38470d36c",
           "counts": {
-            "esri": 79,
-            "esri-check": 0,
+            "esri": 76,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -21055,6 +21155,11 @@
               "t": "Karttojen nimi",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Tiedostonimi",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -21160,6 +21265,11 @@
               "t": "Yleiskatsaus",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "kartta",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Sivun esikatselu keskeytetään, kun karttasarja on asetettu; sarjan sivut näkyvät kartalla sen sijaan.",
@@ -22191,6 +22301,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Rivit",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Piirrä nimellä",
               "src": "machine",
@@ -22280,11 +22395,6 @@
               "t": "Merkintä halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Merkin sijainti",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Kartan sisällä",
@@ -23069,14 +23179,14 @@
           }
         },
         "fr": {
-          "file": "8003637937ef",
+          "file": "741f33d98722",
           "counts": {
-            "esri": 74,
-            "esri-check": 2,
+            "esri": 70,
+            "esri-check": 4,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 341,
+            "machine": 343,
             "stale": 0,
             "missing": 0
           },
@@ -23100,6 +23210,11 @@
               "t": "Titre de la carte",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nom du fichier",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Jetons : {title} {date}",
@@ -23205,6 +23320,11 @@
               "t": "Aperçu général",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "carte seulement",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "L'aperçu des pages est interrompu pendant qu'une série de cartes est configurée; les pages de la série apparaissent sur la carte à la place.",
@@ -24246,6 +24366,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Lignes",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Dessiner comme",
               "src": "machine",
@@ -24335,11 +24460,6 @@
               "t": "Étiquette halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Position de l'étiquette",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Dans la carte",
@@ -25129,14 +25249,14 @@
           }
         },
         "he": {
-          "file": "a18ff0b2eb6c",
+          "file": "4d4796b37b14",
           "counts": {
-            "esri": 73,
-            "esri-check": 4,
+            "esri": 72,
+            "esri-check": 3,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -25160,6 +25280,11 @@
               "t": "מפה",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "שם קובץ",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -25270,6 +25395,11 @@
               "t": "קוד QR",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "מפה רק",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "תצוגה מקדימה של פייג' הופסקה בעוד שסדרת מפה הוקמה; דפי הסדרה מופיעים על המפה במקום.",
@@ -26301,6 +26431,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "קווים",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "צייר",
               "src": "machine",
@@ -26390,11 +26525,6 @@
               "t": "תגית: Halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "מיקום",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "בתוך המפה",
@@ -27184,14 +27314,14 @@
           }
         },
         "hr": {
-          "file": "1bd52fc31340",
+          "file": "d5312c11d02e",
           "counts": {
-            "esri": 77,
-            "esri-check": 0,
+            "esri": 74,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -27215,6 +27345,11 @@
               "t": "Naslov mape",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokeni: {title} {date}",
@@ -27320,6 +27455,11 @@
               "t": "Pregled",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Samo mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Pregled stranica se pauzira dok je postavljena serija karata; stranice serije pokazuju na karti umjesto toga.",
@@ -28351,6 +28491,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linije",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Crtaj kao",
               "src": "machine",
@@ -28445,11 +28590,6 @@
               "t": "Označi aureolu",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Položaj oznake",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Unutar mape",
@@ -29239,14 +29379,14 @@
           }
         },
         "hu": {
-          "file": "41d885c00465",
+          "file": "46ae4af23a96",
           "counts": {
-            "esri": 79,
-            "esri-check": 0,
+            "esri": 76,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -29270,6 +29410,11 @@
               "t": "A térkép címe",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Fájl neve",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -29375,6 +29520,11 @@
               "t": "Áttekintés",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "csak térkép",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Az oldal előnézete szünetel, amíg a térkép sorozat be van állítva; a sorozat oldalai helyette a térképen jelennek meg.",
@@ -30406,6 +30556,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Vonalak",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Döntetlen",
               "src": "machine",
@@ -30495,11 +30650,6 @@
               "t": "Címke halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Címke helyzete",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Belül a térképen",
@@ -31284,14 +31434,14 @@
           }
         },
         "id": {
-          "file": "ecc8b357562d",
+          "file": "07fff3919455",
           "counts": {
-            "esri": 72,
+            "esri": 70,
             "esri-check": 2,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 343,
+            "machine": 345,
             "stale": 0,
             "missing": 0
           },
@@ -31315,6 +31465,11 @@
               "t": "Judul peta",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nama berkas",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -31425,6 +31580,11 @@
               "t": "Grid",
               "src": "machine",
               "h": "701c483f813c"
+            },
+            "cardMapOnly": {
+              "t": "hanya peta",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Pratinjau halaman diistirahatkan ketika suatu seri peta ditata; halaman seri ditampilkan pada peta sebagai gantinya.",
@@ -32461,6 +32621,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Baris",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Gambar sebagai",
               "src": "machine",
@@ -32555,11 +32720,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posisi label",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Di dalam peta",
@@ -33354,14 +33514,14 @@
           }
         },
         "it": {
-          "file": "74d2535596fb",
+          "file": "3c3015c12111",
           "counts": {
-            "esri": 72,
+            "esri": 70,
             "esri-check": 4,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 340,
+            "machine": 342,
             "stale": 0,
             "missing": 0
           },
@@ -33390,6 +33550,11 @@
               "t": "Titolo della mappa",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nome del file",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -33495,6 +33660,11 @@
               "t": "Panoramica",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "mappa solo",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "L'anteprima della pagina viene sospesa mentre viene impostata una serie di mappe; le pagine della serie mostrano invece sulla mappa.",
@@ -34531,6 +34701,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linee",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Disegnare come",
               "src": "machine",
@@ -34620,11 +34795,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posizione dell'etichetta",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "All'interno della mappa",
@@ -35414,14 +35584,14 @@
           }
         },
         "ja": {
-          "file": "e10dc589c27b",
+          "file": "839141e90d54",
           "counts": {
-            "esri": 75,
-            "esri-check": 3,
+            "esri": 71,
+            "esri-check": 5,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -35445,6 +35615,11 @@
               "t": "サイトマップ",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "ファイル名",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "トークン: {title} {date}",
@@ -35555,6 +35730,11 @@
               "t": "QRコード",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "地図のみ",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "地図シリーズが設定されている間、ページのプレビューが一時停止されます。 代わりに、シリーズページはマップに表示されます。",
@@ -36581,6 +36761,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "ライン",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "ドラッグ",
               "src": "machine",
@@ -36670,11 +36855,6 @@
               "t": "ラベル halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "ラベルの位置",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "サイトマップ",
@@ -37464,14 +37644,14 @@
           }
         },
         "ko": {
-          "file": "a3ca537512e1",
+          "file": "f58b197321f1",
           "counts": {
-            "esri": 76,
-            "esri-check": 2,
+            "esri": 73,
+            "esri-check": 3,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -37495,6 +37675,11 @@
               "t": "지도 제목",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "파일 이름",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "토큰: {title} {date}",
@@ -37605,6 +37790,11 @@
               "t": "QR 코드",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "지도 만",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "페이지 미리보기는 맵 시리즈가 설정된 동안 일시 중지됩니다. 대신 맵에 일련의 페이지 표시.",
@@ -38631,6 +38821,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "제품정보",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "드로잉",
               "src": "machine",
@@ -38720,11 +38915,6 @@
               "t": "상표 halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "상표 위치",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "지도에서",
@@ -39514,14 +39704,14 @@
           }
         },
         "lt": {
-          "file": "76740e581531",
+          "file": "b22c79f25c74",
           "counts": {
-            "esri": 78,
-            "esri-check": 2,
+            "esri": 77,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -39545,6 +39735,11 @@
               "t": "Žemėlapio pavadinimas",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Failo pavadinimas",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Čiužiniai: {title} {date}",
@@ -39650,6 +39845,11 @@
               "t": "Apžvalga",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "tik žemėlapis",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Puslapio peržiūra yra stabdomas, o žemėlapio serija yra sukurta; serijos puslapiai rodo žemėlapyje, o ne.",
@@ -40676,6 +40876,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linijos",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Rodyti kaip",
               "src": "machine",
@@ -40765,11 +40970,6 @@
               "t": "Halo etiketė",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Etiketės padėtis",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Žemėlapyje",
@@ -41554,14 +41754,14 @@
           }
         },
         "lv": {
-          "file": "7c09e9a81167",
+          "file": "d5e5222f8f41",
           "counts": {
-            "esri": 77,
+            "esri": 75,
             "esri-check": 2,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -41585,6 +41785,11 @@
               "t": "Kartes nosaukums",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Faila nosaukums",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Žetoni: {title} {date}",
@@ -41690,6 +41895,11 @@
               "t": "Pārskats",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "tikai karte",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Lapas priekšskatījums tiek apturēts, kamēr tiek izveidota karšu sērija; tā vietā tiek parādītas sērijas lapas kartē.",
@@ -42721,6 +42931,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Līnijas",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Zīmēt kā",
               "src": "machine",
@@ -42810,11 +43025,6 @@
               "t": "Etiķete halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Marķējuma novietojums",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Kartē",
@@ -43599,14 +43809,14 @@
           }
         },
         "no": {
-          "file": "2164f3ad1dfd",
+          "file": "80953ae48469",
           "counts": {
-            "esri": 77,
+            "esri": 75,
             "esri-check": 1,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -43630,6 +43840,11 @@
               "t": "Karttittel",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Filnavn",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -43735,6 +43950,11 @@
               "t": "Oversikt",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "kun kart",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Forhåndsvisningen av siden settes opp mens en kartserie er satt opp; seriesidene viser på kartet i stedet.",
@@ -44766,6 +44986,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linjer",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Tegn som",
               "src": "machine",
@@ -44855,11 +45080,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Merkeposisjon",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Inne i kartet",
@@ -45649,14 +45869,14 @@
           }
         },
         "nl": {
-          "file": "3d2aaa7524ea",
+          "file": "f09d43e96606",
           "counts": {
-            "esri": 75,
-            "esri-check": 2,
+            "esri": 71,
+            "esri-check": 4,
             "community": 0,
             "manual": 67,
             "existing": 0,
-            "machine": 341,
+            "machine": 343,
             "stale": 0,
             "missing": 0
           },
@@ -45680,6 +45900,11 @@
               "t": "Kaarttitel",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Bestandnaam",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -45785,6 +46010,11 @@
               "t": "Overzicht",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "alleen kaart",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Paginavoorbeeld wordt gepauzeerd terwijl een kaartreeks wordt ingesteld; de seriepagina's tonen in plaats daarvan op de kaart.",
@@ -46811,6 +47041,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Regels",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLabelsHead": {
               "t": "Etiketten",
               "src": "machine",
@@ -46910,11 +47145,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Labelpositie",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Binnenin de kaart",
@@ -47706,12 +47936,12 @@
         "pl": {
           "file": "891c15ded2f2",
           "counts": {
-            "esri": 74,
+            "esri": 72,
             "esri-check": 5,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -47735,6 +47965,11 @@
               "t": "Nazwa mapy",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nazwa pliku",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Token: {title} {date}",
@@ -47840,6 +48075,11 @@
               "t": "Przegląd",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Tylko mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Podgląd strony jest wstrzymany podczas ustawiania serii map; zamiast tego strony serii wyświetlają się na mapie.",
@@ -48871,6 +49111,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linie",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Rysuj jako",
               "src": "machine",
@@ -48960,11 +49205,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Pozycja etykiety",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Wewnątrz mapy",
@@ -49749,14 +49989,14 @@
           }
         },
         "pt-br": {
-          "file": "62ae887e3dfd",
+          "file": "dd0768f4de00",
           "counts": {
-            "esri": 74,
-            "esri-check": 5,
+            "esri": 73,
+            "esri-check": 4,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -49785,6 +50025,11 @@
               "t": "Título do mapa",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nome do arquivo",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -49890,6 +50135,11 @@
               "t": "Visão geral",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Apenas mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "A pré-visualização da página é pausada enquanto uma série de mapas é configurada, as páginas da série mostram no mapa.",
@@ -50916,6 +51166,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linhas",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Desenhar como",
               "src": "machine",
@@ -51005,11 +51260,6 @@
               "t": "Rótulo halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posição da etiqueta",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Dentro do mapa",
@@ -51794,14 +52044,14 @@
           }
         },
         "pt-pt": {
-          "file": "f6e668f62357",
+          "file": "072deede7787",
           "counts": {
-            "esri": 78,
+            "esri": 76,
             "esri-check": 1,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -51830,6 +52080,11 @@
               "t": "Título do mapa",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nome do ficheiro",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -51935,6 +52190,11 @@
               "t": "Visão geral",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "somente no mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "A antevisão da página é pausada enquanto uma série de mapas é configurada; as páginas da série aparecem no mapa.",
@@ -52961,6 +53221,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linhas",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Desenhar como",
               "src": "machine",
@@ -53050,11 +53315,6 @@
               "t": "Halo da etiqueta",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Posição da etiqueta",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Dentro do mapa",
@@ -53839,14 +54099,14 @@
           }
         },
         "ro": {
-          "file": "c21b90ebf8b4",
+          "file": "7d4da2a63f11",
           "counts": {
-            "esri": 73,
-            "esri-check": 2,
+            "esri": 69,
+            "esri-check": 4,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 340,
+            "machine": 342,
             "stale": 0,
             "missing": 0
           },
@@ -53870,6 +54130,11 @@
               "t": "Titlu hartă",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Nume fișier",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Jetoane: {title} {date}",
@@ -53975,6 +54240,11 @@
               "t": "Prezentare generală",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "numai hartă",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Previzualizare pagină este oprit în timp ce o serie de hărți este înființat; paginile de serie arată pe hartă în schimb.",
@@ -55006,6 +55276,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linii",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Desenează ca",
               "src": "machine",
@@ -55100,11 +55375,6 @@
               "t": "Etichetă halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Poziția etichetei",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "În interiorul hărții",
@@ -55904,14 +56174,14 @@
           }
         },
         "ru": {
-          "file": "d94e99c22b97",
+          "file": "a1c9d3df4006",
           "counts": {
-            "esri": 74,
+            "esri": 72,
             "esri-check": 5,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -55935,6 +56205,11 @@
               "t": "Название карты",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Имя файла",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Токены: {title} {date}",
@@ -56040,6 +56315,11 @@
               "t": "Обзор",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Только карта",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Предварительный просмотр страницы приостанавливается при настройке серии карт; страницы серии отображаются на карте.",
@@ -57071,6 +57351,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Линии",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Рисуй как",
               "src": "machine",
@@ -57160,11 +57445,6 @@
               "t": "Ярлык гало",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Положение этикетки",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Внутри карты",
@@ -57949,14 +58229,14 @@
           }
         },
         "sk": {
-          "file": "13631022160f",
+          "file": "01e8f11206c7",
           "counts": {
-            "esri": 76,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -57980,6 +58260,11 @@
               "t": "Názov mapy",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Názov súboru",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokeny: {title} {date}",
@@ -58085,6 +58370,11 @@
               "t": "Prehľad",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "iba mapa",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Náhľad stránky je zastavený, kým je nastavená mapa série; namiesto toho sú zobrazené stránky série na mape.",
@@ -59111,6 +59401,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Čiary",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Kresliť ako",
               "src": "machine",
@@ -59205,11 +59500,6 @@
               "t": "Štítok halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Poloha označenia",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "V mape",
@@ -60004,14 +60294,14 @@
           }
         },
         "sl": {
-          "file": "3b794fb0ad31",
+          "file": "ddbf7b4669ec",
           "counts": {
-            "esri": 77,
+            "esri": 75,
             "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -60035,6 +60325,11 @@
               "t": "Naslov zemljevida",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Žetoni: {title} {date}",
@@ -60140,6 +60435,11 @@
               "t": "Pregled",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Samo zemljevid",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Ogled strani se ustavi, medtem ko je nastavljena serija zemljevidov; strani serije se prikažejo na zemljevidu.",
@@ -61171,6 +61471,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Črte",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Potegni kot",
               "src": "machine",
@@ -61265,11 +61570,6 @@
               "t": "Oznaka halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Položaj oznake",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Znotraj zemljevida",
@@ -62054,14 +62354,14 @@
           }
         },
         "sr": {
-          "file": "258a54b2bd56",
+          "file": "791d2faf7403",
           "counts": {
-            "esri": 76,
+            "esri": 74,
             "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -62085,6 +62385,11 @@
               "t": "Naslov mape",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -62190,6 +62495,11 @@
               "t": "ПрегледQShortcut",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Samo mapa.",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Pregled stranice se pauzira dok je postavljena serija mapa; stranice serije se prikazuju na mapi umesto toga.",
@@ -63221,6 +63531,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Linije",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Crtaj kao",
               "src": "machine",
@@ -63315,11 +63630,6 @@
               "t": "Označi aureolu",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Pozicija oznake",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Unutar mape",
@@ -64109,14 +64419,14 @@
           }
         },
         "sv": {
-          "file": "2e4732b37cce",
+          "file": "cb70aa78219a",
           "counts": {
-            "esri": 75,
-            "esri-check": 0,
+            "esri": 72,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 341,
+            "machine": 343,
             "stale": 0,
             "missing": 0
           },
@@ -64145,6 +64455,11 @@
               "t": "Karta titel",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Filnamn",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Tokens: {title} {date}",
@@ -64250,6 +64565,11 @@
               "t": "Översikt",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "karta endast",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Sidan förhandsvisning pausas medan en kartserie är inställd; seriesidorna visar på kartan istället.",
@@ -65286,6 +65606,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Lines",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Dra som",
               "src": "machine",
@@ -65380,11 +65705,6 @@
               "t": "Label halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Label position",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Inuti kartan",
@@ -66174,14 +66494,14 @@
           }
         },
         "th": {
-          "file": "cb93d9ee3425",
+          "file": "114f8d3d80d5",
           "counts": {
-            "esri": 77,
+            "esri": 75,
             "esri-check": 3,
             "community": 0,
             "manual": 68,
             "existing": 0,
-            "machine": 337,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -66205,6 +66525,11 @@
               "t": "ชื่อแผนที่",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "ชื่อแฟ้ม",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "หมึก: {title} {date}",
@@ -66310,6 +66635,11 @@
               "t": "ภาพรวม",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "แผนที่เท่านั้น",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "แสดงตัวอย่างหน้ากระดาษถูกหยุดชั่วคราว ขณะที่มีการตั้งค่าชุดภาพต่าง ๆ ในแผนที่ แทน",
@@ -67336,6 +67666,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "เส้น",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "วาดเป็น",
               "src": "machine",
@@ -67425,11 +67760,6 @@
               "t": "รัศมีของป้าย",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "ตําแหน่งของป้าย",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "ภายในแผนที่",
@@ -68214,14 +68544,14 @@
           }
         },
         "tr": {
-          "file": "9c9685db904c",
+          "file": "baf5770e23df",
           "counts": {
-            "esri": 74,
-            "esri-check": 3,
+            "esri": 70,
+            "esri-check": 5,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 338,
+            "machine": 340,
             "stale": 0,
             "missing": 0
           },
@@ -68245,6 +68575,11 @@
               "t": "Map title",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Dosya adı",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Hediyeler: {title} {date}",
@@ -68355,6 +68690,11 @@
               "t": "Grid",
               "src": "machine",
               "h": "701c483f813c"
+            },
+            "cardMapOnly": {
+              "t": "harita sadece harita",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Sayfa Tanıtımı bir harita serisi ayarlandığında duraklanır; bunun yerine haritada seri sayfalar gösteri.",
@@ -69391,6 +69731,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Hat Hat Hatları",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "olarak çizin",
               "src": "machine",
@@ -69480,11 +69825,6 @@
               "t": "Etiket Yarısı",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Etiket pozisyonu",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Haritanın içinde",
@@ -70269,14 +70609,14 @@
           }
         },
         "zh-cn": {
-          "file": "b097ce62dcee",
+          "file": "0d4c9e3dc31f",
           "counts": {
-            "esri": 73,
-            "esri-check": 4,
+            "esri": 72,
+            "esri-check": 3,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 339,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -70300,6 +70640,11 @@
               "t": "地图标题",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "文件名称",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "脚本 : {title} {date}",
@@ -70410,6 +70755,11 @@
               "t": "QR 代码",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "只有地图",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "页面预览在地图系列设置时暂停;序列页则在地图上显示.",
@@ -71441,6 +71791,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "线条",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "绘制为",
               "src": "machine",
@@ -71530,11 +71885,6 @@
               "t": "标签光环",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "标签位置",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "在地图里",
@@ -72324,14 +72674,14 @@
           }
         },
         "uk": {
-          "file": "4b86bf913628",
+          "file": "b9b792824307",
           "counts": {
-            "esri": 79,
+            "esri": 77,
             "esri-check": 0,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 338,
             "stale": 0,
             "missing": 0
           },
@@ -72355,6 +72705,11 @@
               "t": "Назва карти",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Ім'я файла",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Жетони: {title} {date}",
@@ -72460,6 +72815,11 @@
               "t": "Огляд",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "мапа",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Під час створення карткового серіалу наведено сторінки, які показують на мапі.",
@@ -73491,6 +73851,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Лінії",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Малюнок",
               "src": "machine",
@@ -73580,11 +73945,6 @@
               "t": "Етикетка",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Позиція етикетки",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Усередині карті",
@@ -74369,14 +74729,14 @@
           }
         },
         "vi": {
-          "file": "cc8af579c6d3",
+          "file": "9f492565174c",
           "counts": {
-            "esri": 77,
+            "esri": 74,
             "esri-check": 2,
             "community": 0,
             "manual": 70,
             "existing": 0,
-            "machine": 336,
+            "machine": 339,
             "stale": 0,
             "missing": 0
           },
@@ -74400,6 +74760,11 @@
               "t": "Tiêu đề sơ đồ",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "Tên tập tin",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "Sắc: {title} {date}",
@@ -74505,6 +74870,11 @@
               "t": "Toàn cảnh",
               "src": "machine",
               "h": "0efc2e6be4c2"
+            },
+            "cardMapOnly": {
+              "t": "Chỉ bản đồ",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "Xem thử trang bị dừng trong khi thiết lập loạt bản đồ; các trang trình bày trên bản đồ.",
@@ -75536,6 +75906,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "Đường",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "Vẽ",
               "src": "machine",
@@ -75625,11 +76000,6 @@
               "t": "Nhãn halo",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "Vị trí nhãn",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "Bên trong tấm bản đồ",
@@ -76346,6 +76716,11 @@
               "src": "machine",
               "h": "d9891c3101c3"
             },
+            "feet": {
+              "t": "Chân",
+              "src": "machine",
+              "h": "7037c84e3199"
+            },
             "symbologyNotSupported": {
               "t": "(không hỗ trợ môn học)",
               "src": "machine",
@@ -76414,14 +76789,14 @@
           }
         },
         "zh-hk": {
-          "file": "62fcc50f6954",
+          "file": "4156f58d9f82",
           "counts": {
-            "esri": 78,
-            "esri-check": 0,
+            "esri": 74,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 338,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -76445,6 +76820,11 @@
               "t": "地圖標題",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "文件名",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "托肯斯 : {title} {date}",
@@ -76555,6 +76935,11 @@
               "t": "QR 碼",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "只有地圖",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "頁面預覽在建立地圖序列時暫停; 序列頁面顯示在地圖上 。",
@@ -76885,6 +77270,11 @@
               "t": "掃描互動地圖",
               "src": "machine",
               "h": "ef39afa9cf50"
+            },
+            "authorLabel": {
+              "t": "作者",
+              "src": "machine",
+              "h": "5fda23d62015"
             },
             "authorTip": {
               "t": "作者文字 {author} 元素在布局中。",
@@ -77581,6 +77971,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "行",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "畫成",
               "src": "machine",
@@ -77670,11 +78065,6 @@
               "t": "標籤光環",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "標籤位置",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "地圖里面",
@@ -78464,14 +78854,14 @@
           }
         },
         "zh-tw": {
-          "file": "62fcc50f6954",
+          "file": "4156f58d9f82",
           "counts": {
-            "esri": 78,
-            "esri-check": 0,
+            "esri": 74,
+            "esri-check": 1,
             "community": 0,
             "manual": 69,
             "existing": 0,
-            "machine": 338,
+            "machine": 341,
             "stale": 0,
             "missing": 0
           },
@@ -78495,6 +78885,11 @@
               "t": "地圖標題",
               "src": "machine",
               "h": "889a7e8464fa"
+            },
+            "fileNameLabel": {
+              "t": "文件名",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "fileNameHint": {
               "t": "托肯斯 : {title} {date}",
@@ -78605,6 +79000,11 @@
               "t": "QR 碼",
               "src": "machine",
               "h": "abba02fcdd8b"
+            },
+            "cardMapOnly": {
+              "t": "只有地圖",
+              "src": "machine",
+              "h": "c90ad2154607"
             },
             "pagePreviewSeriesNote": {
               "t": "頁面預覽在建立地圖序列時暫停; 序列頁面顯示在地圖上 。",
@@ -78935,6 +79335,11 @@
               "t": "掃描互動地圖",
               "src": "machine",
               "h": "ef39afa9cf50"
+            },
+            "authorLabel": {
+              "t": "作者",
+              "src": "machine",
+              "h": "5fda23d62015"
             },
             "authorTip": {
               "t": "作者文字 {author} 元素在布局中。",
@@ -79631,6 +80036,11 @@
               "src": "machine",
               "h": "8a4775e005f6"
             },
+            "gridLinesHead": {
+              "t": "行",
+              "src": "machine",
+              "h": "c6fd3870c86e"
+            },
             "gridLineStyle": {
               "t": "畫成",
               "src": "machine",
@@ -79720,11 +80130,6 @@
               "t": "標籤光環",
               "src": "machine",
               "h": "275ec351f8f6"
-            },
-            "gridLabelPosRt": {
-              "t": "標籤位置",
-              "src": "machine",
-              "h": "738531ae5b1b"
             },
             "gridPosInside": {
               "t": "地圖里面",
@@ -80857,14 +81262,14 @@
       },
       "locales": {
         "ar": {
-          "file": "1183f8ea29f6",
+          "file": "e3552af467cc",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 58,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -81324,6 +81729,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "أحمر",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "الأزرق",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "غريب",
               "src": "machine",
@@ -81669,6 +82084,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "اسم الملف",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "الخيارات المتقدمة المفتوحة حسب التقصير",
               "src": "machine",
@@ -82004,6 +82424,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "اسم التلاعب",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "العناصر",
               "src": "machine",
@@ -82053,6 +82478,11 @@
               "t": "صورة ملحقة",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "يستعاض عن عبارة:",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "(ماكس)",
@@ -82232,14 +82662,14 @@
           }
         },
         "bg": {
-          "file": "3330edc6ad80",
+          "file": "0c1b95dec1c1",
           "counts": {
-            "esri": 60,
+            "esri": 55,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -82699,6 +83129,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Червено",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Син",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Портокали",
               "src": "machine",
@@ -83044,6 +83484,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Име на файл",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Разширени опции, отворени по подразбиране",
               "src": "machine",
@@ -83379,6 +83824,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Име на дисплея",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "елементи",
               "src": "machine",
@@ -83428,6 +83878,11 @@
               "t": "Прикрепяне на изображение",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Замяна",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Макс. елементи от легендата",
@@ -83607,14 +84062,14 @@
           }
         },
         "bs": {
-          "file": "ac66a0e962ae",
+          "file": "bf2458a291ff",
           "counts": {
-            "esri": 60,
-            "esri-check": 0,
+            "esri": 54,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 275,
+            "machine": 280,
             "stale": 0,
             "missing": 0
           },
@@ -84074,6 +84529,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Crveno",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Plavo",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Narandžasta",
               "src": "machine",
@@ -84434,6 +84899,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Uobičajeno otvorene napredne opcije",
               "src": "machine",
@@ -84769,6 +85239,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Prikaži ime",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -84818,6 +85293,11 @@
               "t": "Snimi kao VCard...",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Zamijeni",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Stavke Max legende",
@@ -84997,14 +85477,14 @@
           }
         },
         "ca": {
-          "file": "1bb37f970a1c",
+          "file": "bb39bcce238b",
           "counts": {
-            "esri": 60,
-            "esri-check": 1,
+            "esri": 54,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 274,
+            "machine": 279,
             "stale": 0,
             "missing": 0
           },
@@ -85464,6 +85944,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Vermell",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blau",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Taronja",
               "src": "machine",
@@ -85819,6 +86309,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nom de fitxer",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opcions avançades obertes per omissió",
               "src": "machine",
@@ -86154,6 +86649,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Mostra el nom",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elements",
               "src": "machine",
@@ -86203,6 +86703,11 @@
               "t": "Adjunta la imatge",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Substitueix",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Elements màx. de la llegenda",
@@ -86382,14 +86887,14 @@
           }
         },
         "cs": {
-          "file": "fd9205427a66",
+          "file": "df2d1d25cad2",
           "counts": {
-            "esri": 58,
+            "esri": 53,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -86849,6 +87354,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Červená",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Modrá",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranžová",
               "src": "machine",
@@ -87199,6 +87714,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Název souboru",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Pokročilé možnosti otevřeny ve výchozím nastavení",
               "src": "machine",
@@ -87534,6 +88054,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Zobrazit název",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "prvky",
               "src": "machine",
@@ -87583,6 +88108,11 @@
               "t": "Připojit obrázek",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Nahradit",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maximální legendární položky",
@@ -87764,12 +88294,12 @@
         "da": {
           "file": "b8618dc5d824",
           "counts": {
-            "esri": 54,
-            "esri-check": 3,
+            "esri": 46,
+            "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 278,
+            "machine": 283,
             "stale": 0,
             "missing": 0
           },
@@ -88244,6 +88774,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rød",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blå",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -88594,6 +89134,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Filnavn",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Avancerede indstillinger som standard",
               "src": "machine",
@@ -88939,6 +89484,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Vis navn",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementer",
               "src": "machine",
@@ -88988,6 +89538,11 @@
               "t": "Vedlæg billede",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Erstat",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maks. legendeelementer",
@@ -89167,14 +89722,14 @@
           }
         },
         "de": {
-          "file": "016598e8dae5",
+          "file": "94bad77e1f67",
           "counts": {
-            "esri": 56,
+            "esri": 52,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 278,
+            "machine": 282,
             "stale": 0,
             "missing": 0
           },
@@ -89644,6 +90199,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "rot",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blau",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -89994,6 +90559,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Dateiname",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Erweiterte Optionen standardmäßig geöffnet",
               "src": "machine",
@@ -90028,11 +90598,6 @@
               "t": "Engine-Level wechselt für die Dateien, die dieses Widget schreibt. Alle sind sicher zu gehen, wie sie sind.",
               "src": "machine",
               "h": "2ca12aee589e"
-            },
-            "showHelpLabel": {
-              "t": "Show Help Guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
             },
             "showHelpHint": {
               "t": "Der Fragezeichen-Button, der die In-Widget-Anleitung öffnet. Die Anleitung beschreibt nur Bedienelemente, die hier eingeschaltet sind.",
@@ -90344,6 +90909,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Anzeigename",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "Elemente",
               "src": "machine",
@@ -90393,6 +90963,11 @@
               "t": "Anlagebild",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Ersetzen",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max Legendenartikel",
@@ -90572,14 +91147,14 @@
           }
         },
         "el": {
-          "file": "af1345e0d633",
+          "file": "b84b4d29c2bf",
           "counts": {
-            "esri": 56,
+            "esri": 51,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -91039,6 +91614,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Κόκκινο",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Μπλε",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Πορτοκαλί",
               "src": "machine",
@@ -91384,6 +91969,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Όνομα αρχείου",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Προκαθορισμένες επιλογές",
               "src": "machine",
@@ -91719,6 +92309,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Όνομα εμφάνισης",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "στοιχεία",
               "src": "machine",
@@ -91768,6 +92363,11 @@
               "t": "Επισύναψη εικόνας",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Αντικατάσταση",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Μέγιστος θρύλος αντικείμενα",
@@ -91947,14 +92547,14 @@
           }
         },
         "es": {
-          "file": "2ab218f76699",
+          "file": "61b78f561b22",
           "counts": {
-            "esri": 55,
+            "esri": 50,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -92414,6 +93014,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rojo",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Azul",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -92759,6 +93369,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nombre del archivo",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opciones avanzadas abiertas por defecto",
               "src": "machine",
@@ -93094,6 +93709,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Nombre de visualización",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementos",
               "src": "machine",
@@ -93143,6 +93763,11 @@
               "t": "Adjuntar imagen",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Sustitución",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legend items",
@@ -93322,14 +93947,14 @@
           }
         },
         "et": {
-          "file": "a66b9a5ffead",
+          "file": "f170aad9e053",
           "counts": {
-            "esri": 61,
-            "esri-check": 1,
+            "esri": 55,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -93789,6 +94414,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Punane",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Sinine",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -94139,6 +94774,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Faili nimi",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Vaikimisi avatud täpsemad valikud",
               "src": "machine",
@@ -94474,6 +95114,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Näita nime",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elemente",
               "src": "machine",
@@ -94523,6 +95168,11 @@
               "t": "Lisa pilt",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Asenda",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maksimaalsed legendid",
@@ -94702,14 +95352,14 @@
           }
         },
         "fi": {
-          "file": "bdc9d43b2ba6",
+          "file": "ad62a4243574",
           "counts": {
-            "esri": 63,
-            "esri-check": 0,
+            "esri": 57,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -95169,6 +95819,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Punainen",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Sininen",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranssi",
               "src": "machine",
@@ -95514,6 +96174,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Tiedostonimi",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Oletuksena olevat lisäasetukset",
               "src": "machine",
@@ -95849,6 +96514,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Näytä nimi",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "osat",
               "src": "machine",
@@ -95898,6 +96568,11 @@
               "t": "Liitä kuva",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Korvaa",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legend kohteita",
@@ -96077,14 +96752,14 @@
           }
         },
         "fr": {
-          "file": "43aa8ad07bb6",
+          "file": "9204d554959b",
           "counts": {
-            "esri": 55,
+            "esri": 50,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 279,
+            "machine": 284,
             "stale": 0,
             "missing": 0
           },
@@ -96559,6 +97234,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rouge",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Bleu",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -96909,6 +97594,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nom du fichier",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Options avancées ouvertes par défaut",
               "src": "machine",
@@ -97254,6 +97944,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Afficher le nom",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "source": {
               "t": "Source",
               "src": "machine",
@@ -97308,6 +98003,11 @@
               "t": "Joindre l'image",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Remplacer",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Éléments de légende Max",
@@ -97487,14 +98187,14 @@
           }
         },
         "he": {
-          "file": "f040a7821af4",
+          "file": "910e3c359b45",
           "counts": {
-            "esri": 62,
-            "esri-check": 1,
+            "esri": 56,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -97954,6 +98654,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "אדום אדום",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "כחול כחול",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "כתום כתום",
               "src": "machine",
@@ -98299,6 +99009,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "שם קובץ",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "אפשרויות מתקדמות פתוחות כברירת מחדל",
               "src": "machine",
@@ -98634,6 +99349,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "שם תצוגה",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "אלמנטים",
               "src": "machine",
@@ -98683,6 +99403,11 @@
               "t": "תמונה המצורפת",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Replace",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "תגיות Max",
@@ -98862,14 +99587,14 @@
           }
         },
         "hr": {
-          "file": "87fb308724af",
+          "file": "10674a59906f",
           "counts": {
-            "esri": 60,
-            "esri-check": 0,
+            "esri": 54,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 275,
+            "machine": 280,
             "stale": 0,
             "missing": 0
           },
@@ -99329,6 +100054,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Crvena",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Plava",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Narančasta",
               "src": "machine",
@@ -99689,6 +100424,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Napredne opcije otvorene uobičajeno",
               "src": "machine",
@@ -100024,6 +100764,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Prikaži ime",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -100073,6 +100818,11 @@
               "t": "Prikači sliku",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Zamijeni",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Najveci elementi legende",
@@ -100252,14 +101002,14 @@
           }
         },
         "hu": {
-          "file": "d14820070ee6",
+          "file": "3791d3e05da4",
           "counts": {
-            "esri": 63,
-            "esri-check": 0,
+            "esri": 57,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -100719,6 +101469,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Piros",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Kék",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Narancs",
               "src": "machine",
@@ -101064,6 +101824,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Fájl neve",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Alapértelmezés szerint nyitott továbbfejlesztett opciók",
               "src": "machine",
@@ -101399,6 +102164,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Név megjelenítése",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elemek",
               "src": "machine",
@@ -101448,6 +102218,11 @@
               "t": "Képek csatolása",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Csere",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maximális legendás elemek",
@@ -101627,14 +102402,14 @@
           }
         },
         "id": {
-          "file": "73e45a83ac56",
+          "file": "0efce8590e81",
           "counts": {
-            "esri": 58,
-            "esri-check": 2,
+            "esri": 52,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 275,
+            "machine": 280,
             "stale": 0,
             "missing": 0
           },
@@ -102094,6 +102869,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Merah",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Biru",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -102454,6 +103239,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nama berkas",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opsi tingkat lanjut terbuka secara baku",
               "src": "machine",
@@ -102789,6 +103579,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Tampilkan nama",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elemen",
               "src": "machine",
@@ -102838,6 +103633,11 @@
               "t": "Kaitkan gambar",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Ganti",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Item legenda Max",
@@ -103017,14 +103817,14 @@
           }
         },
         "it": {
-          "file": "0e4ee73ac1eb",
+          "file": "cc38790eda98",
           "counts": {
-            "esri": 54,
+            "esri": 49,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 276,
+            "machine": 281,
             "stale": 0,
             "missing": 0
           },
@@ -103494,6 +104294,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rosso",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blu",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Arancione",
               "src": "machine",
@@ -103838,6 +104648,11 @@
               "t": "Opzioni di barra scala",
               "src": "machine",
               "h": "d6acc2a5fc37"
+            },
+            "ctrlFilename": {
+              "t": "Nome del file",
+              "src": "machine",
+              "h": "09979a78c995"
             },
             "advOpenDefault": {
               "t": "Opzioni avanzate aperte per impostazione predefinita",
@@ -104184,6 +104999,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Nome dell'esposizione",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -104233,6 +105053,11 @@
               "t": "Attacca l'immagine",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Sostituire",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max leggenda articoli",
@@ -104412,14 +105237,14 @@
           }
         },
         "ja": {
-          "file": "fde74554c4d9",
+          "file": "7deb3ef1f90d",
           "counts": {
-            "esri": 62,
+            "esri": 57,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -104879,6 +105704,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "レッド",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "ブルージュ",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "オレンジ",
               "src": "machine",
@@ -105224,6 +106059,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "ファイル名",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "デフォルトで開く高度なオプション",
               "src": "machine",
@@ -105559,6 +106399,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "表示名",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "エレメント",
               "src": "machine",
@@ -105608,6 +106453,11 @@
               "t": "添付画像",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "リプレース",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "最高の伝説項目",
@@ -105787,14 +106637,14 @@
           }
         },
         "ko": {
-          "file": "85f843b3f09f",
+          "file": "a8d0ee8eceac",
           "counts": {
-            "esri": 61,
+            "esri": 56,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -106254,6 +107104,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "이름 *",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "이름 *",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "담당자: Ms.",
               "src": "machine",
@@ -106599,6 +107459,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "파일 이름",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "고급 옵션은 기본적으로 열려",
               "src": "machine",
@@ -106934,6 +107799,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "표시 이름",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "제품정보",
               "src": "machine",
@@ -106983,6 +107853,11 @@
               "t": "첨부파일",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "기타 제품",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "최대 전설 아이템",
@@ -107162,14 +108037,14 @@
           }
         },
         "lt": {
-          "file": "dd6be0f9c0bc",
+          "file": "633013ba625e",
           "counts": {
-            "esri": 60,
+            "esri": 55,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -107629,6 +108504,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Raudona",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Mėlyna",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranžinė",
               "src": "machine",
@@ -107974,6 +108859,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Failo pavadinimas",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Standartizuotas platesnis pasirinkimo sandoris",
               "src": "machine",
@@ -108309,6 +109199,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Rodyti pavadinimą",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementai",
               "src": "machine",
@@ -108358,6 +109253,11 @@
               "t": "Prisegti paveikslėlį",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Pakeisti",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legendos elementai",
@@ -108537,14 +109437,14 @@
           }
         },
         "lv": {
-          "file": "70495dea5fbf",
+          "file": "5be640857b37",
           "counts": {
-            "esri": 56,
-            "esri-check": 7,
+            "esri": 50,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -109004,6 +109904,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Sarkans",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Zils",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Apelsīni",
               "src": "machine",
@@ -109349,6 +110259,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Faila nosaukums",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Paplašinātas opcijas atvērtas pēc noklusējuma",
               "src": "machine",
@@ -109684,6 +110599,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Rādīt nosaukumu",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -109733,6 +110653,11 @@
               "t": "Pievienot attēlu",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Aizvietot",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maks. leģendas elementi",
@@ -109912,14 +110837,14 @@
           }
         },
         "no": {
-          "file": "8316ecf04e4e",
+          "file": "69f590c0a7b4",
           "counts": {
-            "esri": 59,
-            "esri-check": 3,
+            "esri": 53,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -110379,6 +111304,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rød",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blå",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -110729,6 +111664,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Filnavn",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Avanserte alternativer som standard",
               "src": "machine",
@@ -111064,6 +112004,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Vis navn",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "Elementer",
               "src": "machine",
@@ -111113,6 +112058,11 @@
               "t": "Legg ved bildet",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Bytt ut",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legende elementer",
@@ -111292,14 +112242,14 @@
           }
         },
         "nl": {
-          "file": "ce42da01ebf0",
+          "file": "30cbf9d5caa1",
           "counts": {
-            "esri": 59,
-            "esri-check": 2,
+            "esri": 53,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 274,
+            "machine": 279,
             "stale": 0,
             "missing": 0
           },
@@ -111759,6 +112709,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rood",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blauw",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranje",
               "src": "machine",
@@ -112109,6 +113069,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Bestandnaam",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Geavanceerde opties standaard openen",
               "src": "machine",
@@ -112444,6 +113409,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Naam tonen",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementen",
               "src": "machine",
@@ -112493,6 +113463,11 @@
               "t": "Afbeelding bijvoegen",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Vervang",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max. legende items",
@@ -112677,14 +113652,14 @@
           }
         },
         "pl": {
-          "file": "2759dbf0fa24",
+          "file": "ac387097c12d",
           "counts": {
-            "esri": 52,
-            "esri-check": 10,
+            "esri": 46,
+            "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -113144,6 +114119,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Czerwony",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Niebieski",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Pomarańczowy",
               "src": "machine",
@@ -113494,6 +114479,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nazwa pliku",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Zaawansowane opcje otwarte domyślnie",
               "src": "machine",
@@ -113829,6 +114819,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Wyświetl nazwę",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementy",
               "src": "machine",
@@ -113878,6 +114873,11 @@
               "t": "Dołącz obraz",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Zastąp",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maksymalne pozycje legendy",
@@ -114057,14 +115057,14 @@
           }
         },
         "pt-br": {
-          "file": "08124c708e68",
+          "file": "771aba37a7c4",
           "counts": {
-            "esri": 60,
-            "esri-check": 2,
+            "esri": 54,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -114524,6 +115524,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Vermelho",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Azul",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Laranja",
               "src": "machine",
@@ -114869,6 +115879,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nome do arquivo",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opções avançadas abertas por padrão",
               "src": "machine",
@@ -115209,6 +116224,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Mostrar o nome",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementos",
               "src": "machine",
@@ -115258,6 +116278,11 @@
               "t": "Anexar imagem",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Substituir",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max itens de lenda",
@@ -115437,14 +116462,14 @@
           }
         },
         "pt-pt": {
-          "file": "8980a9a300ad",
+          "file": "ae1af213161e",
           "counts": {
-            "esri": 60,
+            "esri": 55,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -115904,6 +116929,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Vermelho",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Azul",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Laranja",
               "src": "machine",
@@ -116249,6 +117284,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nome do ficheiro",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opções avançadas abertas por padrão",
               "src": "machine",
@@ -116589,6 +117629,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Mostrar o nome",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementos",
               "src": "machine",
@@ -116638,6 +117683,11 @@
               "t": "Anexar imagem",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Substituir",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max itens de legenda",
@@ -116817,14 +117867,14 @@
           }
         },
         "ro": {
-          "file": "b19ff4d5dc55",
+          "file": "75ed87486c0b",
           "counts": {
-            "esri": 55,
-            "esri-check": 3,
+            "esri": 48,
+            "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 277,
+            "machine": 282,
             "stale": 0,
             "missing": 0
           },
@@ -117284,6 +118334,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Roșu",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Albastru",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Portocaliu",
               "src": "machine",
@@ -117639,6 +118699,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Nume fișier",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Opțiuni avansate deschise implicit",
               "src": "machine",
@@ -117989,6 +119054,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Nume afișare",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elemente",
               "src": "machine",
@@ -118038,6 +119108,11 @@
               "t": "Atașează imaginea",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Înlocuiește",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Elemente de legendă Max",
@@ -118217,14 +119292,14 @@
           }
         },
         "ru": {
-          "file": "51badd583bef",
+          "file": "1cfc971f5f6a",
           "counts": {
-            "esri": 53,
+            "esri": 48,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -118684,6 +119759,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "красный",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "голубой",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Оранжевый",
               "src": "machine",
@@ -119029,6 +120114,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Имя файла",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Расширенные опции, открытые по умолчанию",
               "src": "machine",
@@ -119364,6 +120454,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Имя дисплея",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "элементы",
               "src": "machine",
@@ -119413,6 +120508,11 @@
               "t": "Прикрепить изображение",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Заменить",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Легенды Макса",
@@ -119592,14 +120692,14 @@
           }
         },
         "sk": {
-          "file": "13613423eef1",
+          "file": "f72414ad1801",
           "counts": {
-            "esri": 60,
-            "esri-check": 2,
+            "esri": 54,
+            "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -120059,6 +121159,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Červená",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Modrá",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranžová",
               "src": "machine",
@@ -120409,6 +121519,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Názov súboru",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Pokročilé opcie otvorené štandardne",
               "src": "machine",
@@ -120744,6 +121859,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Názov zobrazenia",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "prvky",
               "src": "machine",
@@ -120793,6 +121913,11 @@
               "t": "Pripojiť obrázok",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Nahradiť",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Maximálne legendárne položky",
@@ -120972,14 +122097,14 @@
           }
         },
         "sl": {
-          "file": "886e6072856c",
+          "file": "3015c203097e",
           "counts": {
-            "esri": 58,
-            "esri-check": 3,
+            "esri": 52,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 274,
+            "machine": 279,
             "stale": 0,
             "missing": 0
           },
@@ -121439,6 +122564,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Rdeča",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Modra",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Oranžna",
               "src": "machine",
@@ -121794,6 +122929,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Napredne možnosti odprte privzeto",
               "src": "machine",
@@ -122129,6 +123269,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Prikaži ime",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -122178,6 +123323,11 @@
               "t": "Priloži sliko",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Nadomesti",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Najmanjša legenda",
@@ -122357,14 +123507,14 @@
           }
         },
         "sr": {
-          "file": "89a4961a274d",
+          "file": "98802da80f0f",
           "counts": {
-            "esri": 60,
-            "esri-check": 0,
+            "esri": 54,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 275,
+            "machine": 280,
             "stale": 0,
             "missing": 0
           },
@@ -122824,6 +123974,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Crvena",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Plava",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Narandžasta.",
               "src": "machine",
@@ -123184,6 +124344,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Ime datoteke",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Napredne opcije otvorene uobičajeno",
               "src": "machine",
@@ -123519,6 +124684,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Prikaži ime",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "elementi",
               "src": "machine",
@@ -123568,6 +124738,11 @@
               "t": "Прикачи сликуQShortcut",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Zameni",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legendarni predmeti",
@@ -123747,14 +124922,14 @@
           }
         },
         "sv": {
-          "file": "812ec7da9e42",
+          "file": "383282f6c296",
           "counts": {
-            "esri": 55,
-            "esri-check": 0,
+            "esri": 49,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 285,
             "stale": 0,
             "missing": 0
           },
@@ -124229,6 +125404,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Röd",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blå",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Orange",
               "src": "machine",
@@ -124584,6 +125769,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Filnamn",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Avancerade alternativ öppna som standard",
               "src": "machine",
@@ -124934,6 +126124,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Visa namn",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "element",
               "src": "machine",
@@ -124983,6 +126178,11 @@
               "t": "Fäst bild",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Ersätt",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max legend objekt",
@@ -125162,14 +126362,14 @@
           }
         },
         "th": {
-          "file": "9c4161eb7ac8",
+          "file": "13ccf295003a",
           "counts": {
-            "esri": 60,
-            "esri-check": 3,
+            "esri": 57,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -125629,6 +126829,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "แดง",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "น้ําเงิน",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "ส้ม",
               "src": "machine",
@@ -125974,6 +127184,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "ชื่อแฟ้ม",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "ตัวเลือกเพิ่มเติมจะถูกเปิดโดยปริยาย",
               "src": "machine",
@@ -126309,6 +127524,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "แสดงชื่อ",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "สมาชิก",
               "src": "machine",
@@ -126358,6 +127578,11 @@
               "t": "แนบภาพ",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "แทนที่",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "รายการในตํานานสูงสุด",
@@ -126537,14 +127762,14 @@
           }
         },
         "tr": {
-          "file": "e857a985fe6a",
+          "file": "7f51537d2e85",
           "counts": {
-            "esri": 59,
-            "esri-check": 3,
+            "esri": 54,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 273,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -127004,6 +128229,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Red Red Red",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Blue Blue Blue Blue",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Portakal",
               "src": "machine",
@@ -127349,6 +128584,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Dosya adı",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Gelişmiş seçenekler varsayılan olarak açık",
               "src": "machine",
@@ -127378,11 +128618,6 @@
               "t": "Bu widget'ın yazdığı dosyalar için motor seviyesi anahtarları. Hepsi olduğu gibi ayrılmak güvenlidir.",
               "src": "machine",
               "h": "2ca12aee589e"
-            },
-            "showHelpLabel": {
-              "t": "Show help guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
             },
             "showHelpHint": {
               "t": "In-widget kılavuzu açan soru işareti. Rehber sadece burada dönen kontrolleri açıklar.",
@@ -127689,6 +128924,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Ekran adı",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "element element element elemanları",
               "src": "machine",
@@ -127738,6 +128978,11 @@
               "t": "Bir görüntü",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Değişimi Değiştirin",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Max efsane öğeleri",
@@ -127917,14 +129162,14 @@
           }
         },
         "zh-cn": {
-          "file": "8546468181af",
+          "file": "9771669ef3a9",
           "counts": {
-            "esri": 56,
+            "esri": 51,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 274,
+            "machine": 279,
             "stale": 0,
             "missing": 0
           },
@@ -128384,6 +129629,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "红色",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "蓝色",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "橙红色",
               "src": "machine",
@@ -128739,6 +129994,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "文件名称",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "默认打开的高级选项",
               "src": "machine",
@@ -129074,6 +130334,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "显示名称",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "要素",
               "src": "machine",
@@ -129123,6 +130388,11 @@
               "t": "附加图像",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "替换",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "最大图例项目",
@@ -129302,14 +130572,14 @@
           }
         },
         "uk": {
-          "file": "8376aab5340a",
+          "file": "d971378c76d3",
           "counts": {
-            "esri": 63,
-            "esri-check": 0,
+            "esri": 57,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -129769,6 +131039,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Червоний",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Синій",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "помаранчевий",
               "src": "machine",
@@ -130114,6 +131394,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Ім'я файла",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Додаткові параметри, відкриті за замовчуванням",
               "src": "machine",
@@ -130449,6 +131734,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Ім'я користувача",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "елементи",
               "src": "machine",
@@ -130498,6 +131788,11 @@
               "t": "Прикріпити зображення",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Зареєструватися",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Макс легенди предмети",
@@ -130677,14 +131972,14 @@
           }
         },
         "vi": {
-          "file": "cf48c4988bb2",
+          "file": "d90bc83f1eca",
           "counts": {
-            "esri": 60,
-            "esri-check": 3,
+            "esri": 54,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 277,
             "stale": 0,
             "missing": 0
           },
@@ -131144,6 +132439,16 @@
               "src": "machine",
               "h": "6eb1f0a48004"
             },
+            "colorRed": {
+              "t": "Đỏ",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "Xanh nước biển",
+              "src": "machine",
+              "h": "7d44bc449c2a"
+            },
             "colorOrange": {
               "t": "Cam",
               "src": "machine",
@@ -131489,6 +132794,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "Tên tập tin",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "Tùy chọn cấp cao mở theo mặc định",
               "src": "machine",
@@ -131824,6 +133134,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "Hiện tên",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "yếu tố",
               "src": "machine",
@@ -131873,6 +133188,11 @@
               "t": "Ảnh đính kèm",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "Thay thế",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "Mục huyền thoại tối đa",
@@ -132052,14 +133372,14 @@
           }
         },
         "zh-hk": {
-          "file": "2af48bbb6187",
+          "file": "9ed48fb0bf71",
           "counts": {
-            "esri": 63,
+            "esri": 57,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -132268,6 +133588,11 @@
               "t": "空白 = 大纲顏色",
               "src": "machine",
               "h": "cd060f878205"
+            },
+            "ctrlAuthor": {
+              "t": "作者",
+              "src": "machine",
+              "h": "5fda23d62015"
             },
             "defFilename": {
               "t": "預設檔案名稱",
@@ -132518,6 +133843,16 @@
               "t": "深度指示寬度",
               "src": "machine",
               "h": "6eb1f0a48004"
+            },
+            "colorRed": {
+              "t": "紅",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "藍",
+              "src": "machine",
+              "h": "7d44bc449c2a"
             },
             "colorOrange": {
               "t": "橙",
@@ -132864,6 +134199,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "文件名",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "默认開啟的高级選項",
               "src": "machine",
@@ -133199,6 +134539,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "顯示名稱",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "元素",
               "src": "machine",
@@ -133248,6 +134593,11 @@
               "t": "附加影像",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "取代",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "最大傳奇項目",
@@ -133427,14 +134777,14 @@
           }
         },
         "zh-tw": {
-          "file": "2af48bbb6187",
+          "file": "9ed48fb0bf71",
           "counts": {
-            "esri": 63,
+            "esri": 57,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 272,
+            "machine": 278,
             "stale": 0,
             "missing": 0
           },
@@ -133643,6 +134993,11 @@
               "t": "空白 = 大纲顏色",
               "src": "machine",
               "h": "cd060f878205"
+            },
+            "ctrlAuthor": {
+              "t": "作者",
+              "src": "machine",
+              "h": "5fda23d62015"
             },
             "defFilename": {
               "t": "預設檔案名稱",
@@ -133893,6 +135248,16 @@
               "t": "深度指示寬度",
               "src": "machine",
               "h": "6eb1f0a48004"
+            },
+            "colorRed": {
+              "t": "紅",
+              "src": "machine",
+              "h": "cc9db3a79557"
+            },
+            "colorBlue": {
+              "t": "藍",
+              "src": "machine",
+              "h": "7d44bc449c2a"
             },
             "colorOrange": {
               "t": "橙",
@@ -134239,6 +135604,11 @@
               "src": "machine",
               "h": "d6acc2a5fc37"
             },
+            "ctrlFilename": {
+              "t": "文件名",
+              "src": "machine",
+              "h": "09979a78c995"
+            },
             "advOpenDefault": {
               "t": "默认開啟的高级選項",
               "src": "machine",
@@ -134574,6 +135944,11 @@
               "src": "machine",
               "h": "d3f2d39a9807"
             },
+            "name": {
+              "t": "顯示名稱",
+              "src": "machine",
+              "h": "c7874aaa0fab"
+            },
             "elements": {
               "t": "元素",
               "src": "machine",
@@ -134623,6 +135998,11 @@
               "t": "附加影像",
               "src": "machine",
               "h": "92c6d9016973"
+            },
+            "replaceImage": {
+              "t": "取代",
+              "src": "machine",
+              "h": "a7cf7b25a703"
             },
             "legendMaxItems": {
               "t": "最大傳奇項目",

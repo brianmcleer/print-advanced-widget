@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Ei pohjapiirustuksia vielä. Tuo .pagx viedään ArcGIS Pro (jaa asettelu layout-tiedosto).",
         editLayout: "Asettelu",
         layoutSection: "Valittu asettelu",
-        name: "Näyttönimi",
+        name: "Näytä nimi",
         source: "Lähde",
         elements: "osat",
         captureSection: "Kartta",

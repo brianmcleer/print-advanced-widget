@@ -36,7 +36,7 @@ System.register([], function (e) {
         cardGrid: "Cuadrícula",
         cardSelection: "Selección",
         cardQr: "Código QR",
-        cardMapOnly: "Solo mapa",
+        cardMapOnly: "mapa sólo",
         pagePreviewSeriesNote: "La vista previa de página se pausa mientras se establece una serie de mapas; las páginas de serie muestran en el mapa en su lugar.",
         showPreviewForced: "Guardado mientras las páginas impulsadas por datos utilizan Dentro del área de impresión: este rectángulo recoge las páginas.",
         groupPageText: "Texto de la página",

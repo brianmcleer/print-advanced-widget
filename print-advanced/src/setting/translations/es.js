@@ -298,7 +298,7 @@ System.register([], function (e) {
         picturesSection: "Fotos",
         picturesHint: "El .pagx almacena rutas de archivos, no bytes de imagen. Adjuntar cada imagen una vez; está incrustada en el widget config de entonces en adelante.",
         attachImage: "Adjuntar imagen",
-        replaceImage: "Reemplazar",
+        replaceImage: "Sustitución",
         clear: "Borrar",
         legendSection: "Leyenda",
         legendMaxItems: "Max legend items",

@@ -300,7 +300,7 @@ System.register([], function (e) {
         gridLabelBold: "العلامات القديمة",
         gridLabelHalo: "Label halo",
         gridHaloColor: "لون الهالة",
-        gridLabelPosRt: "موقع لابل",
+        gridLabelPosRt: "موضع التسمية",
         gridPosInside: "داخل الخريطة",
         gridPosOutside: "خارج الخريطة",
         gridLabelEdges: "جوانب لابل",

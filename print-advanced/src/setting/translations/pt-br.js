@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Sem layouts ainda. Importar um .pagx exportado do ArcGIS Pro (compartilhe o layout como um arquivo de layout).",
         editLayout: "Disposição",
         layoutSection: "Layout selecionado",
-        name: "Nome de exibição",
+        name: "Mostrar o nome",
         source: "Fonte",
         elements: "elementos",
         captureSection: "Captura do mapa",

@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Nie ma jeszcze układów. Importuj .pagx eksportowane z ArcGIS Pro (udostępniaj układ jako plik układu).",
         editLayout: "Kompozycja",
         layoutSection: "Wybrany układ",
-        name: "Wyświetlana nazwa",
+        name: "Wyświetl nazwę",
         source: "Źródło",
         elements: "elementy",
         captureSection: "Uchwyt mapy",

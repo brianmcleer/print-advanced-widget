@@ -286,7 +286,7 @@ System.register([], function (e) {
         noLayouts: "Plaani veel pole. ArcGIS Prost eksporditud .pagxi import (jaga paigutust paigutusfailina).",
         editLayout: "Paigutus",
         layoutSection: "Valitud paigutus",
-        name: "Kuvatav nimi",
+        name: "Näita nime",
         source: "Allikas",
         elements: "elemente",
         captureSection: "Kaardi püüdmine",
