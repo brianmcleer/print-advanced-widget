@@ -20,6 +20,7 @@ Esri check for Experience Builder 1.22 (ArcGIS Maps SDK for JavaScript 5.2.0, `@
 - Translated: the settings panel's remaining English: XML import errors, the Google Fonts import messages and errors, and image read errors.
 - Help guide: Cancel for any export, and how non-Latin text prints in PDFs. 17 more strings in all 39 languages.
 - `package-lock.json` version brought in line with `manifest.json` and `package.json`.
+- Security: the `dompurify` override (a jsPDF dependency) raised to `^3.5.0`, resolving 3.5.1 in both lockfiles, for GHSA-hrxw-jjj6-2g2j (high, below 3.5.0) and GHSA-qm7q-q8h9-jg8q (moderate, below 3.4.18). Both need the non-default SAFE_FOR_TEMPLATES option and are not reachable from this widget, which never calls `jsPDF.html()`. `pnpm-lock.yaml` now records the override. npm audit: 0 vulnerabilities.
 - READMEs now say Experience Builder 1.19 to 1.22.
 
 ## 1.17.0 (2026-11-23)
