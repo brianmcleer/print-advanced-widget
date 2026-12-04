@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (大きいフォーマット)",
         layout: "{layout}",
         bold: "+ 太字",
+        setErrXml: "ファイルが有効な XML ではありません。",
+        setErrXmlRoot: "Print Advanced の構成ではありません (ルート要素 {root} が見つかりません)。",
+        setErrFontFamily: "この入力からフォント ファミリーを読み取れませんでした。",
+        setErrRateLimit: "GitHub API の制限に達しました (ネットワークごとに 1 時間 60 回)。しばらく待つか、TTF の Raw URL を下のフィールドに直接貼り付けてください。",
+        setErrFontNotFound: "\"{family}\" が Google Fonts リポジトリに見つかりませんでした。",
+        setErrNoTtf: "\"{family}\" の .ttf ファイルが見つかりません。",
+        setFontVariableNote: "(可変ウェイトの TTF のため、太字のテキストは通常のウェイトで印刷されます)",
+        setFontImported: "{family} をインポートしました。{note} 詳細オプションのフォント一覧に表示されます。まだ表示されない場合は、アプリを保存してウィジェットを再読み込みしてください。",
+        setFontImportedBold: "{family} をインポートしました (標準と太字)。{note} 詳細オプションのフォント一覧に表示されます。まだ表示されない場合は、アプリを保存してウィジェットを再読み込みしてください。",
+        setErrReadFile: "{name} を読み込めませんでした。",
+        setErrImage: "その画像を読み込めませんでした。",
+        setErrImageFormat: "その画像を読み込めませんでした (サポートされていない形式?)。",
         printAdvancedConfigVersion1: "PrintAdvancedConfig バージョン=\"1\" ...>"
       })
     }

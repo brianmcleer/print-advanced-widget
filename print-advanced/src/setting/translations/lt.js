@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (dideli formatai)",
         layout: "{layout}",
         bold: "+ paryškintas",
+        setErrXml: "Failas nėra tinkamas XML.",
+        setErrXmlRoot: "Tai ne „Print Advanced“ konfigūracija (nerastas šakninis elementas {root}).",
+        setErrFontFamily: "Iš šios įvesties nepavyko nuskaityti šriftų šeimos.",
+        setErrRateLimit: "Pasiekta „GitHub“ API riba (60 užklausų per valandą viename tinkle). Šiek tiek palaukite arba įklijuokite TTF failo Raw URL tiesiai į toliau esančius laukus.",
+        setErrFontNotFound: "„{family}“ nerasta „Google Fonts“ saugykloje.",
+        setErrNoTtf: "Nerasta .ttf failų šriftui „{family}“.",
+        setFontVariableNote: "(kintamo storio TTF; pusjuodis tekstas spausdinamas įprastu storiu)",
+        setFontImported: "Importuotas {family}.{note} Jis rodomas sąraše Šriftas, skiltyje Išplėstinės parinktys. Jei jo dar nėra, įrašykite programą, kad valdiklis būtų įkeltas iš naujo.",
+        setFontImportedBold: "Importuotas {family} (įprastas ir pusjuodis).{note} Jis rodomas sąraše Šriftas, skiltyje Išplėstinės parinktys. Jei jo dar nėra, įrašykite programą, kad valdiklis būtų įkeltas iš naujo.",
+        setErrReadFile: "Nepavyko nuskaityti {name}.",
+        setErrImage: "Nepavyko nuskaityti paveikslėlio.",
+        setErrImageFormat: "Nepavyko nuskaityti paveikslėlio (nepalaikomas formatas?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig versija = \"1\"... >"
       })
     }

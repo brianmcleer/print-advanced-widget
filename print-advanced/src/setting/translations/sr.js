@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (veliki formati)",
         layout: "{layout}",
         bold: "+ smelo",
+        setErrXml: "Datoteka nije ispravan XML.",
+        setErrXmlRoot: "Ovo nije konfiguracija Print Advanced (koreni element {root} nije pronađen).",
+        setErrFontFamily: "Iz ovog unosa nije moguće pročitati porodicu fonta.",
+        setErrRateLimit: "Dostignuto je ograničenje GitHub API-ja (60 upita na sat po mreži). Sačekajte malo ili nalepite Raw URL TTF-a direktno u polja ispod.",
+        setErrFontNotFound: "\"{family}\" nije pronađen u repozitorijumu Google Fonts.",
+        setErrNoTtf: "Nisu pronađene .ttf datoteke za \"{family}\".",
+        setFontVariableNote: "(TTF promenljive debljine; podebljani tekst štampa se normalnom debljinom)",
+        setFontImported: "Uvezen je {family}.{note} Pojavljuje se na listi Font u Naprednim opcijama. Ako ga još nema, sačuvajte aplikaciju da se vidžet ponovo učita.",
+        setFontImportedBold: "Uvezen je {family} (normalni i podebljani).{note} Pojavljuje se na listi Font u Naprednim opcijama. Ako ga još nema, sačuvajte aplikaciju da se vidžet ponovo učita.",
+        setErrReadFile: "Nije moguće pročitati {name}.",
+        setErrImage: "Nije moguće pročitati sliku.",
+        setErrImageFormat: "Nije moguće pročitati sliku (nepodržan format?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig verzija=1 ...>"
       })
     }

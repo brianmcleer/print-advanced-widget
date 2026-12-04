@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (store formater)",
         layout: "{layout}",
         bold: "+ fed",
+        setErrXml: "Filen er ikke gyldig XML.",
+        setErrXmlRoot: "Dette er ikke en Print Advanced-konfiguration (rodelementet {root} blev ikke fundet).",
+        setErrFontFamily: "Kunne ikke læse en skrifttypefamilie fra det input.",
+        setErrRateLimit: "GitHubs API-grænse er nået (60 opslag i timen pr. netværk). Vent lidt, eller indsæt TTF-filens Raw-URL direkte i felterne nedenfor.",
+        setErrFontNotFound: "\"{family}\" blev ikke fundet i Google Fonts-arkivet.",
+        setErrNoTtf: "Ingen .ttf-filer fundet for \"{family}\".",
+        setFontVariableNote: "(TTF med variabel vægt; fed tekst udskrives i normal vægt)",
+        setFontImported: "{family} er importeret.{note} Den vises i listen Skrifttype under Avancerede indstillinger. Hvis den ikke er der endnu, så gem appen, så widgetten genindlæses.",
+        setFontImportedBold: "{family} er importeret (normal og fed).{note} Den vises i listen Skrifttype under Avancerede indstillinger. Hvis den ikke er der endnu, så gem appen, så widgetten genindlæses.",
+        setErrReadFile: "Kunne ikke læse {name}.",
+        setErrImage: "Kunne ikke læse billedet.",
+        setErrImageFormat: "Kunne ikke læse billedet (format understøttes ikke?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version = \"1\"... >"
       })
     }

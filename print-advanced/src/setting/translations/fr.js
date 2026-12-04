@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (grands formats)",
         layout: "{layout}",
         bold: "+ gras",
+        setErrXml: "Le fichier n'est pas un XML valide.",
+        setErrXmlRoot: "Ce n'est pas une configuration Print Advanced (élément racine {root} introuvable).",
+        setErrFontFamily: "Impossible de lire une famille de polices à partir de cette saisie.",
+        setErrRateLimit: "Limite de l'API GitHub atteinte (60 requêtes par heure et par réseau). Patientez un peu, ou collez directement l'URL Raw du TTF dans les champs ci-dessous.",
+        setErrFontNotFound: "« {family} » est introuvable dans le dépôt Google Fonts.",
+        setErrNoTtf: "Aucun fichier .ttf trouvé pour « {family} ».",
+        setFontVariableNote: "(TTF à graisse variable ; le texte gras s'imprime en graisse normale)",
+        setFontImported: "{family} importée.{note} Elle apparaît dans la liste Police des Options avancées. Si elle n'y est pas encore, enregistrez l'application pour recharger le widget.",
+        setFontImportedBold: "{family} importée (normal et gras).{note} Elle apparaît dans la liste Police des Options avancées. Si elle n'y est pas encore, enregistrez l'application pour recharger le widget.",
+        setErrReadFile: "Impossible de lire {name}.",
+        setErrImage: "Impossible de lire cette image.",
+        setErrImageFormat: "Impossible de lire cette image (format non pris en charge ?).",
         printAdvancedConfigVersion1: "ImprimerAvancéVersionConfig...>"
       })
     }

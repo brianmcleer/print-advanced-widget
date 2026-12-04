@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt ( formate mari)",
         layout: "{layout}",
         bold: "+ aldine",
+        setErrXml: "Fișierul nu este XML valid.",
+        setErrXmlRoot: "Aceasta nu este o configurație Print Advanced (elementul rădăcină {root} nu a fost găsit).",
+        setErrFontFamily: "Nu s-a putut citi o familie de fonturi din această intrare.",
+        setErrRateLimit: "S-a atins limita API GitHub (60 de interogări pe oră pe rețea). Așteptați puțin sau lipiți URL-ul Raw al TTF direct în câmpurile de mai jos.",
+        setErrFontNotFound: "\"{family}\" nu a fost găsit în depozitul Google Fonts.",
+        setErrNoTtf: "Nu s-au găsit fișiere .ttf pentru \"{family}\".",
+        setFontVariableNote: "(TTF cu grosime variabilă; textul aldin se tipărește cu grosime normală)",
+        setFontImported: "{family} a fost importat.{note} Apare în lista Font din Opțiuni avansate. Dacă nu apare încă, salvați aplicația pentru ca widgetul să se reîncarce.",
+        setFontImportedBold: "{family} a fost importat (normal și aldin).{note} Apare în lista Font din Opțiuni avansate. Dacă nu apare încă, salvați aplicația pentru ca widgetul să se reîncarce.",
+        setErrReadFile: "Nu s-a putut citi {name}.",
+        setErrImage: "Nu s-a putut citi imaginea.",
+        setErrImageFormat: "Nu s-a putut citi imaginea (format neacceptat?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig versiunea=\"1\" ...>"
       })
     }

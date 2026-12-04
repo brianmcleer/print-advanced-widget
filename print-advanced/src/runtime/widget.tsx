@@ -30,7 +30,7 @@ const __pm: any = new Proxy(defaultMessages as any, {
     return typeof m === 'string' ? m : v
   }
 })
-import { renderLayout, OutputFormat, FORMAT_LABELS, RenderOptions, lookupEsriWkt, renderPagePreview, NORTH_ARROW_STYLES, SCALE_BAR_STYLES, SCALE_BAR_UNITS, FONT_FAMILIES, computeLegendPanel, harvestLegendDom, findLegendDom, LEGEND_DEFAULTS, layoutLegend, resolveLegendCorner, renderSeries, seriesPageTitle, getPointProjector, SelectionGeometry, SeriesStep } from './lib/pdfRenderer'
+import { renderLayout, OutputFormat, FORMAT_LABELS, RenderOptions, lookupEsriWkt, renderPagePreview, NORTH_ARROW_STYLES, SCALE_BAR_STYLES, SCALE_BAR_UNITS, FONT_FAMILIES, computeLegendPanel, harvestLegendDom, findLegendDom, LEGEND_DEFAULTS, layoutLegend, resolveLegendCorner, renderSeries, seriesPageTitle, getPointProjector, SelectionGeometry, SeriesStep, ProgressInfo } from './lib/pdfRenderer'
 import { gridTilesByCount, envelopeForFrame, featurePageTiles, FeaturePageInput } from './lib/seriesMath'
 import { CalciteIcon } from 'calcite-components'
 import HelpPopup from './components/HelpPopup'
@@ -150,9 +150,10 @@ interface State {
   helpOpen: boolean
   helpHintDismissed: boolean
   results: PrintResult[]
-  /** The renderer's own (English) progress line; `status` is its app-language
-   *  text. Progress parsing reads this one, so translation never breaks it. */
-  statusRaw: string
+  /** Key and values of the current progress line (`status` is its text in
+   *  the app language). Progress is read from these, never from the text. */
+  statusKey: string
+  statusVals: Record<string, any> | null
   /** Result rows (by url) whose Details are expanded. */
   resultsOpen: string[]
 }
@@ -170,6 +171,59 @@ export interface PrintResult {
   meta: string
   details: string[]
   notes: string[]
+}
+
+/** True when a request ended because its AbortSignal fired (not a real failure). */
+export const isAbort = (e: any, signal?: AbortSignal): boolean =>
+  !!((signal && signal.aborted) || (e && (e.name === 'AbortError' || e.name === 'request:aborted')))
+
+/** The field Esri itself would label a feature with, in Esri's order:
+ *  the first {field} in the popup title, the first column of the layer's
+ *  attribute table template, the field its labels use, then displayField.
+ *  Only real field NAMES from `names` are returned (never an alias, an
+ *  {expression/...} or an Arcade expression); '' when none applies. */
+export const esriLabelField = (layer: any, names: string[]): string => {
+  if (!layer) return ''
+  const has = (n: any): string => {
+    const t = typeof n === 'string' ? n.trim() : ''
+    if (!t) return ''
+    if (names.indexOf(t) >= 0) return t
+    const ci = names.find(x => x.toLowerCase() === t.toLowerCase())
+    return ci || ''
+  }
+  try {
+    const title: any = layer.popupTemplate && layer.popupTemplate.title
+    if (typeof title === 'string') {
+      const re = /\{([^}{]+)\}/g
+      let m: RegExpExecArray | null
+      while ((m = re.exec(title)) !== null) {
+        const f = has(m[1])
+        if (f) return f
+      }
+    }
+  } catch (e) { /* no popup title */ }
+  try {
+    const els: any = layer.attributeTableTemplate && layer.attributeTableTemplate.elements
+    const arr: any[] = els ? (els.toArray ? els.toArray() : Array.from(els)) : []
+    for (const el of arr) {
+      const f = has(el && el.fieldName)
+      if (f) return f
+    }
+  } catch (e) { /* no table template */ }
+  try {
+    const li: any = layer.labelingInfo
+    const arr: any[] = li ? (li.toArray ? li.toArray() : Array.from(li)) : []
+    for (const c of arr) {
+      const ex = String((c && c.labelExpressionInfo && c.labelExpressionInfo.expression) || '').trim()
+      const m1 = /^\$feature(?:\.([A-Za-z_][\w]*)|\[\s*["']([^"']+)["']\s*\])$/.exec(ex)
+      const f1 = m1 ? has(m1[1] || m1[2]) : ''
+      if (f1) return f1
+      const m2 = /^\[([^\]]+)\]$/.exec(String((c && c.labelExpression) || '').trim())
+      const f2 = m2 ? has(m2[1]) : ''
+      if (f2) return f2
+    }
+  } catch (e) { /* no labels */ }
+  return has(layer.displayField)
 }
 
 /** Finished files survive the panel closing and reopening: an Experience
@@ -291,7 +345,8 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
       // property read on it errors. Emits no JavaScript.
       helpHintDismissed: readHelpHint((props as any).id),
       results: __resultStore[(props as any).id] || [],
-      statusRaw: '',
+      statusKey: '',
+      statusVals: null,
       resultsOpen: []
     }
     this.state = { ...this.state, format: this.initialFormat() }
@@ -549,8 +604,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0
     const eta = this.seriesTimeLeft(st)
     const sub = String(this.state.status || '')
-    const raw = String(this.state.statusRaw || '')
-    const showSub = sub && !/^Exporting page \d+ of \d+/i.test(raw) && !/^Creating index page/i.test(raw) && !/^Saving PDF/i.test(raw)
+    const showSub = sub && ['progExportingPage', 'progIndexPage', 'progSavingPdf'].indexOf(this.state.statusKey) < 0
     const segs = st.total <= 60
     const count = String(messages.seriesStepCount).replace('{done}', String(st.done)).replace('{total}', String(st.total))
     return (
@@ -575,7 +629,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
         {showSub && <div className='pd-sp-sub' aria-hidden='true'>{sub}</div>}
         <div className='pd-sp-actions'>
           <Button size='sm' type='tertiary' disabled={this.seriesCancelled}
-            onClick={() => { this.seriesCancelled = true; this.setState({ status: messages.seriesCancelling }) }}>
+            onClick={() => { this.seriesCancelled = true; if (this.exportFeatAbort) this.exportFeatAbort.abort(); if (this.exportAbort) this.exportAbort.abort(); this.setState({ status: messages.seriesCancelling, statusKey: '', statusVals: null }) }}>
             {this.seriesCancelled ? messages.seriesCancelling : messages.seriesCancel}
           </Button>
         </div>
@@ -1139,6 +1193,10 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     if (this.visObserver) { try { this.visObserver.disconnect() } catch (e) { /* noop */ } this.visObserver = null }
     this.clearPreview(); this.clearSeriesPreview(); this.stopPreviewWatch()
     this.stopLegendWatch()
+    if (this.featAbort) { this.featAbort.abort(); this.featAbort = null }
+    if (this.exportFeatAbort) { this.exportFeatAbort.abort(); this.exportFeatAbort = null }
+    if (this.exportAbort) { this.exportAbort.abort(); this.exportAbort = null }
+    if (this.previewAbort) { this.previewAbort.abort(); this.previewAbort = null }
     // finished files are NOT revoked here: the panel closing is not the
     // user asking to lose their files (see __resultStore)
     __resultStore[this.props.id] = this.state.results
@@ -1398,6 +1456,14 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     this.setState({ resultsOpen: open.indexOf(url) >= 0 ? open.filter(u => u !== url) : [...open, url] })
   }
 
+  /** Cancel on a single export or print service job: stops its requests
+   *  and capture waits; nothing downloads. */
+  cancelExport = (): void => {
+    this.exportCancelled = true
+    if (this.exportAbort) this.exportAbort.abort()
+    this.setState({ status: String(__pm.exportCancelling || ''), statusKey: '', statusVals: null })
+  }
+
   /** Prepend a result, evicting (and revoking) anything past the cap. */
   private pushResult = (item: PrintResult): PrintResult[] => {
     const next = [item, ...this.state.results]
@@ -1457,7 +1523,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     const url = this.serviceUrl()
     if (!url) { this.setState({ error: __pm.svcNoUrl }); return }
     this.beacon?.action('print-service')
-    this.beginBusyClock(); this.setState({ busy: true, error: null, note: '', lastResult: null, statusRaw: '', status: __pm.svcSubmitting })
+    this.beginBusyClock(); this.setState({ busy: true, error: null, note: '', lastResult: null, statusKey: '', statusVals: null, status: __pm.svcSubmitting })
     try {
       const fmt = this.state.format === 'aix' ? 'aix' : this.state.format
       const template = new PrintTemplate({
@@ -1479,7 +1545,8 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
         template,
         ...(wkid > 0 ? { outSpatialReference: new SpatialReference({ wkid }) } : {})
       } as any)
-      const result: any = await print.execute(url, params as any)
+      const signal = this.newExportSignal()
+      const result: any = await print.execute(url, params as any, (signal ? { signal } : undefined) as any)
       const outUrl = result && result.url
       if (!outUrl) throw new Error(__pm.svcNoResult)
       const name = (this.buildFileName(this.getSelectedLayout()) || 'map')
@@ -1493,6 +1560,10 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
       })
       try { window.open(outUrl, '_blank') } catch (e) { /* popup blocked; link is in the list */ }
     } catch (err: any) {
+      if (this.exportCancelled || isAbort(err)) {
+        this.setState({ busy: false, status: '', note: this.exportCancelled ? String(__pm.exportCancelledNote || '') : '' })
+        return
+      }
       this.beacon?.error(err, 'print-service')
       this.setState({ busy: false, status: '', error: (err && err.message) || __pm.svcFailed })
     }
@@ -1787,13 +1858,14 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     if (!jimuMapView || !jimuMapView.view || !layout) return
 
     this.beacon?.action('export', this.state.format)
-    this.beginBusyClock(); this.setState({ busy: true, error: null, note: '', lastResult: null, statusRaw: '', status: __t("preparing") })
+    this.beginBusyClock(); this.setState({ busy: true, error: null, note: '', lastResult: null, statusKey: '', statusVals: null, status: __t("preparing") })
     try {
       const maxImagePx = Number((this.props.config as any)?.maxImagePx) || 0 // 0 = auto (GPU-detected)
       const effLayout = this.state.dpi
         ? { ...layout, dpi: Number(this.state.dpi) }
         : layout
       const options: RenderOptions = {}
+      options.signal = this.newExportSignal()
       if (this.state.naStyle) options.northArrowStyle = this.state.naStyle as any
       if (this.state.sbStyle) options.scaleBarStyle = this.state.sbStyle as any
       if (this.state.sbUnits) options.scaleBarUnits = this.state.sbUnits as any
@@ -1915,7 +1987,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
         this.buildFileName(layout),
         maxImagePx,
         options,
-        (msg: string) => this.setState({ status: this.progressText(msg), statusRaw: msg })
+        (msg: string, info?: ProgressInfo) => this.setState({ status: msg, statusKey: (info && info.key) || '', statusVals: (info && info.values) || null })
       )
       this.setState({
         busy: false,
@@ -1930,6 +2002,11 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
           : this.state.results
       })
     } catch (err: any) {
+      // stopped because the widget closed: not an error to report
+      if (err && (err.message === 'EXPORT_CANCELLED' || isAbort(err) || this.exportCancelled)) {
+        this.setState({ busy: false, status: '', note: this.exportCancelled ? String(__pm.exportCancelledNote || '') : '' })
+        return
+      }
       this.beacon?.error(err, 'export')
       this.setState({ busy: false, status: '', error: (err && err.message) || __t("exportFailed") })
     }
@@ -2021,6 +2098,26 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
 
   private featCache: { key: string, feats: FeaturePageInput[], total: number } | null = null
   private featSeq = 0
+  /** Cancels the page-feature queries in flight: a newer lookup, a series
+   *  Cancel, or the widget closing stops the old requests instead of
+   *  letting them finish in the background (Esri: abort long queries). */
+  private featAbort: AbortController | null = null
+  private exportFeatAbort: AbortController | null = null
+  /** Aborts the running export's layer queries, legend requests and font
+   *  downloads: series Cancel, or the widget closing. */
+  private exportAbort: AbortController | null = null
+  /** The user pressed Cancel on a single export or a print service job. */
+  private exportCancelled = false
+  /** Cancels the running page preview's requests (a newer preview, an
+   *  export starting, or the widget closing). */
+  private previewAbort: AbortController | null = null
+  private newExportSignal = (): AbortSignal | undefined => {
+    if (this.previewAbort) { this.previewAbort.abort(); this.previewAbort = null }
+    this.exportCancelled = false
+    if (this.exportAbort) this.exportAbort.abort()
+    this.exportAbort = typeof AbortController === 'function' ? new AbortController() : null
+    return this.exportAbort ? this.exportAbort.signal : undefined
+  }
 
   seriesFeatures = (): boolean => this.state.seriesMode === 'features'
 
@@ -2429,7 +2526,10 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
   featNameField = (layer: any): string => {
     const names = this.featFieldList(layer).map(f => f.name)
     if (this.state.seriesNameField && names.indexOf(this.state.seriesNameField) >= 0) return this.state.seriesNameField
-    if (layer && layer.displayField && names.indexOf(layer.displayField) >= 0) return String(layer.displayField)
+    // Esri's order for a feature's label: popup title field, first column of
+    // the attribute table template, label field, then displayField
+    const esri = esriLabelField(layer, names)
+    if (esri) return esri
     // otherwise the first readable text field (an address or name reads far
     // better as a page name than an object id), then the first field
     const types: Record<string, string> = {}
@@ -2503,8 +2603,9 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
 
   /** Query the page features: in the current view or the whole layer,
    *  honoring the layer's own filter, sorted by the name field, capped. */
-  fetchFeaturePages = async (view: any, layer: any): Promise<{ feats: FeaturePageInput[], total: number }> => {
-    if (typeof layer.load === 'function') await layer.load()
+  fetchFeaturePages = async (view: any, layer: any, signal?: AbortSignal): Promise<{ feats: FeaturePageInput[], total: number }> => {
+    if (typeof layer.load === 'function') await layer.load({ signal })
+    const opts = signal ? { signal } : undefined
     this.featUnsorted = false
     const CAP = this.seriesLimits().max
     const nameField = this.featNameField(layer)
@@ -2525,19 +2626,20 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     q.outFields = ['*']
     q.outSpatialReference = view.spatialReference
     let total = 0
-    try { total = Number(await layer.queryFeatureCount(q)) || 0 } catch (e) { /* count optional */ }
+    try { total = Number(await layer.queryFeatureCount(q, opts)) || 0 } catch (e) { if (isAbort(e, signal)) throw e /* else count optional */ }
     // one extra so an over-limit layer is detected even when the count
     // query fails
     q.num = CAP + 1
     let res: any
     try {
       if (nameField) q.orderByFields = [nameField + (this.state.seriesSortDesc ? ' DESC' : ' ASC')]
-      res = await layer.queryFeatures(q)
+      res = await layer.queryFeatures(q, opts)
     } catch (e) {
+      if (isAbort(e, signal)) throw e
       // some sources cannot sort server-side: sort here instead (then the
       // "first N" over the limit are not strictly the first by name)
       q.orderByFields = null
-      res = await layer.queryFeatures(q)
+      res = await layer.queryFeatures(q, opts)
       this.featUnsorted = true
     }
     const list: any[] = (res && res.features) || []
@@ -2573,14 +2675,18 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     const key = this.featKey(view, layer)
     if (this.featCache && this.featCache.key === key) return
     const seq = ++this.featSeq
+    if (this.featAbort) this.featAbort.abort()
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null
+    this.featAbort = ctl
     if (!this.state.featLoading) this.setState({ featLoading: true })
     try {
-      const r = await this.fetchFeaturePages(view, layer)
+      const r = await this.fetchFeaturePages(view, layer, ctl ? ctl.signal : undefined)
       if (seq !== this.featSeq) return
       this.featCache = { key, feats: r.feats, total: r.total }
       this.setState({ featCount: r.total, featLoading: false }, () => this.updateSeriesPreview())
     } catch (e) {
-      if (seq !== this.featSeq) return
+      // a cancelled lookup is not a failed layer: the newer one reports
+      if (seq !== this.featSeq || isAbort(e, ctl ? ctl.signal : undefined)) return
       this.featCache = { key, feats: [], total: 0 }
       this.setState({ featCount: 0, featLoading: false })
     }
@@ -2616,7 +2722,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     if (this.seriesBlocked()) return
     this.beacon?.action(this.seriesFeatures() ? 'export-series-features' : 'export-series')
     this.beginBusyClock(); this.seriesSheetStart = 0; this.seriesSheetsDone = 0; this.seriesCancelled = false
-    this.setState({ busy: true, error: null, note: '', status: __t("preparingSeries"), seriesStep: { done: 0, total: 1, kind: 'prep', page: 0, pageCount: 0 } })
+    this.setState({ busy: true, error: null, note: '', statusKey: '', statusVals: null, status: __t("preparingSeries"), seriesStep: { done: 0, total: 1, kind: 'prep', page: 0, pageCount: 0 } })
     try {
       const mfEl: any = (layout.elements || []).find((e: any) => e.type === 'mapFrame')
       const ext = view.extent
@@ -2642,8 +2748,19 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
       if (this.seriesFeatures()) {
         const layer = this.featLayer()
         if (!layer) throw new Error(__pm.seriesNoLayer)
-        this.setState({ status: __pm.seriesFetching })
-        const r = await this.fetchFeaturePages(view, layer)
+        this.setState({ status: __pm.seriesFetching, statusKey: '', statusVals: null })
+        if (this.exportFeatAbort) this.exportFeatAbort.abort()
+        const xctl = typeof AbortController === 'function' ? new AbortController() : null
+        this.exportFeatAbort = xctl
+        let r: { feats: FeaturePageInput[], total: number }
+        try {
+          r = await this.fetchFeaturePages(view, layer, xctl ? xctl.signal : undefined)
+        } catch (e) {
+          if (this.seriesCancelled || isAbort(e, xctl ? xctl.signal : undefined)) throw new Error('SERIES_CANCELLED')
+          throw e
+        } finally {
+          if (this.exportFeatAbort === xctl) this.exportFeatAbort = null
+        }
         featTotal = r.total
         if (this.seriesCancelled) throw new Error('SERIES_CANCELLED')
         if (!r.feats.length) throw new Error(__pm.seriesNoFeatures)
@@ -2662,6 +2779,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
       let tiles = first.tiles
       const scaleDenom = first.scaleDenom
       const options: RenderOptions = {}
+      options.signal = this.newExportSignal()
       if (this.state.qrOn) {
         try {
           const qu = this.qrSafeUrl()
@@ -2727,10 +2845,9 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
             return rt
           }
         }, options,
-        (msg: string) => {
-          this.setState({ status: this.progressText(msg), statusRaw: msg })
-          const pm = /^Exporting page (\d+) of (\d+)/i.exec(msg || '')
-          if (pm) this.highlightSeriesTile(tiles, parseInt(pm[1], 10))
+        (msg: string, info?: ProgressInfo) => {
+          this.setState({ status: msg, statusKey: (info && info.key) || '', statusVals: (info && info.values) || null })
+          if (info && info.key === 'progExportingPage' && info.values) this.highlightSeriesTile(tiles, Number(info.values.i))
         },
         this.onSeriesStep
       )
@@ -2749,8 +2866,9 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
         }))
       }, () => this.updateSeriesPreview())
     } catch (err: any) {
-      if (!(err && err.message === 'SERIES_CANCELLED')) this.beacon?.error(err, 'export-series')
-      const cancelled = !!(err && err.message === 'SERIES_CANCELLED')
+      const cancelled = !!(err && (err.message === 'SERIES_CANCELLED' || err.message === 'EXPORT_CANCELLED')) ||
+        (this.seriesCancelled && isAbort(err))
+      if (!cancelled) this.beacon?.error(err, 'export-series')
       this.setState({ busy: false, status: '', seriesStep: null, note: cancelled ? String(__pm.seriesCancelledNote || '') : '', error: cancelled ? null : ((err && err.message) || __t("seriesExportFailed")) }, () => {
         this.updateSeriesPreview()
 
@@ -2860,7 +2978,7 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     .pd-sp-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--ref-palette-neutral-1000, #6a6a6a); padding: 0 2px; }
     .pd-sp-sub { margin-top: 2px; font-size: 10px; color: var(--ref-palette-neutral-1000, #6a6a6a); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
     @keyframes pd-sp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    @media (prefers-reduced-motion: reduce) { .pd-sp-seg.is-active { animation: none; } .pd-sp-fill { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .pd-sp-seg.is-active { animation: none; } .pd-sp-fill { transition: none; } .pd-q-new { animation: none; } .pd-q-bar { transition: none; } }
     .pd-q-slow { margin-top: 4px; font-size: 10px; color: var(--ref-palette-neutral-1000, #6a6a6a); font-style: italic; }
     .pd-busy-banner { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--sys-color-primary-dark, #0a5dc2); }
     .pd-range { flex: 1 1 auto; min-width: 90px; accent-color: var(--sys-color-primary-main, #076fe5); }
@@ -2947,87 +3065,6 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
   `
-
-  /** The renderer reports progress in English (it has no component tree).
-   *  Each line is matched here and re-said in the app language; a line with
-   *  no match is shown as it came. Numbers inside stay as the renderer
-   *  formatted them. */
-  private static readonly PROGRESS: Array<[RegExp, string, string[]]> = [
-    [/^Legend: hid (\d+) row\(s\) not drawn at 1:(.+)\.$/, 'progLegendHidScale', ['n', 'scale']],
-    [/^Legend: hid (\d+) row\(s\) with no features in the print area\.$/, 'progLegendHidEmpty', ['n']],
-    [/^Legend: checking which layers/, 'progLegendChecking', []],
-    [/^Placing legend panel/, 'progLegendPanel', []],
-    [/^Building legend/, 'progBuildingLegend', []],
-    [/^Exporting page (\d+) of (\d+)/, 'progExportingPage', ['i', 'n']],
-    [/^Rendering overview map for page (\d+)/, 'progOverviewPage', ['i']],
-    [/^Rendering overview map at 1:(.+?)\u2026$/, 'progOverviewScale', ['scale']],
-    [/^Creating index page/, 'progIndexPage', []],
-    [/^Waiting for basemap tiles/, 'progIndexWait', []],
-    [/^GeoPDF: (\d+) of (\d+) map pages georeferenced/, 'progGeoPdfPages', ['done', 'n']],
-    [/^GeoPDF: map frame georeferenced(.*)\.$/, 'progGeoPdfFrame', ['wkid']],
-    [/^GeoPDF skipped/, 'progGeoPdfSkipped', []],
-    [/^Composing legend page (\d+) of (\d+)/, 'progLegendPage', ['i', 'n']],
-    [/^Composing page/, 'progComposing', []],
-    [/^Saving PDF/, 'progSavingPdf', []],
-    [/^Map capture capped at (\d+) px \((.+)\); effective (\d+) DPI\.$/, 'progCaptureCapped', ['px', 'why', 'dpi']],
-    [/^Rendering map at (\d+) DPI/, 'progRenderingMap', ['dpi']],
-    [/^Map is still drawing after 45 s; capturing anyway\. ?(.*)$/, 'progStillDrawing', ['warning']],
-    [/^Capturing map image/, 'progCapturing', []],
-    [/^Rendering imagery at print scale/, 'progRenderImagery', []],
-    [/^Rendering symbols at print size/, 'progRenderSymbols', []],
-    [/^Print-scale pass failed/, 'progPrintScaleFailed', []],
-    [/^Vector layers: querying (\d+) layer\(s\)/, 'progVectorQuery', ['n']],
-    [/^Vector: (\d+) layer\(s\), (.+?) feature\(s\)(?:; raster: (.+))?\.$/, 'progVectorDone', ['layers', 'features', 'raster']],
-    [/^Grid skipped/, 'progGridSkipped', []],
-    [/^Adding graticule \(projecting/, 'progGraticuleProj', []],
-    [/^Graticule produced no lines/, 'progGraticuleNone', []],
-    [/^Graticule unavailable/, 'progGraticuleUnavail', []],
-    [/^Adding reference grid/, 'progGridRef', []],
-    [/^Adding graticule/, 'progGridGraticule', []],
-    [/^Adding measured grid/, 'progGridMeasured', []],
-    [/^Loading font (.+)\u2026$/, 'progLoadingFont', ['name']],
-    [/^PDF layers: (.+)\.$/, 'progPdfLayers', ['names']],
-    [/^Encoding (\S+)/, 'progEncoding', ['format']],
-    [/^Page raster capped at (\d+) px for this device.s memory; (\d+) DPI/, 'progPageCapped', ['px', 'dpi']],
-    [/^Georeferencing for Google Earth/, 'progGeoKmz', []],
-    [/^Packaging KMZ/, 'progPackagingKmz', []],
-    [/^Wrote KMZ for Google Earth \((\d+) KB\)/, 'progWroteKmz', ['kb']],
-    [/^KMZ unavailable/, 'progKmzUnavail', []],
-    [/^Wrote GeoTIFF \(coordinate system embedded, EPSG:(\d+)(.*)\)\.$/, 'progWroteGeoTiff', ['epsg', 'rot']],
-    [/^Wrote world file (\S+(?: \+ \.prj)?)(.*)\.$/, 'progWroteWorld', ['name', 'rot']]
-  ]
-
-  /** Reasons inside "Map capture capped at" get their own keys. */
-  private static readonly CAP_WHY: Array<[RegExp, string]> = [
-    [/memory limit/, 'progCapWhyDevice'], [/settings limit/, 'progCapWhySettings'], [/graphics card/, 'progCapWhyGpu']
-  ]
-
-  progressText = (msg: string): string => {
-    const raw = String(msg || '')
-    for (const [re, key, names] of Widget.PROGRESS) {
-      const m = re.exec(raw)
-      if (!m) continue
-      const values: any = {}
-      names.forEach((nm, k) => { values[nm] = m[k + 1] == null ? '' : m[k + 1] })
-      if (key === 'progCaptureCapped') {
-        const w = Widget.CAP_WHY.find(([r]) => r.test(values.why))
-        if (w) values.why = __t(w[1])
-      }
-      if (key === 'progVectorDone') {
-        values.raster = values.raster ? __t('progVectorRaster', { why: values.raster }) : ''
-      }
-      if (key === 'progGeoPdfFrame') {
-        const wk = /WKID (\d+)/.exec(values.wkid || '')
-        values.wkid = wk ? __t('progGeoPdfWkid', { wkid: wk[1] }) : ''
-      }
-      if (key === 'progWroteGeoTiff' || key === 'progWroteWorld') {
-        const rt = /rotated (.+?)\u00b0/.exec(values.rot || '')
-        values.rot = rt ? __t('progRotated', { deg: rt[1] }) : ''
-      }
-      return __t(key, values)
-    }
-    return raw
-  }
 
   /** File-type pill text from a result name. */
   resultKind = (name: string): string => {
@@ -3186,8 +3223,12 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
     this.previewPageRunning = true
     this.lastPreviewSig = this.pagePreviewSig()
     if (!this.state.pagePreviewBusy) this.setState({ pagePreviewBusy: true })
+    if (this.previewAbort) this.previewAbort.abort()
+    const pctl = typeof AbortController === 'function' ? new AbortController() : null
+    this.previewAbort = pctl
     try {
       const options = await this.buildPreviewOptions(view)
+      if (pctl) options.signal = pctl.signal
       let rows: any[] = []
       if (this.state.includeLegend) {
         try {
@@ -3201,8 +3242,11 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
         (r.notes.length ? ' \u00b7 ' + r.notes.join(' \u00b7 ') : '')
       this.setState({ pagePreviewUrl: r.dataUrl, pagePreviewNote: note, pagePreviewBusy: false })
     } catch (e: any) {
-      this.setState({ pagePreviewBusy: false, pagePreviewNote: __pm.pagePreviewFailed })
+      // a cancelled preview keeps the last picture; a newer one follows
+      if (pctl && pctl.signal.aborted) this.setState({ pagePreviewBusy: false })
+      else this.setState({ pagePreviewBusy: false, pagePreviewNote: __pm.pagePreviewFailed })
     } finally {
+      if (this.previewAbort === pctl) this.previewAbort = null
       this.previewPageRunning = false
       if (this.previewPageAgain) { this.previewPageAgain = false; this.queuePagePreview() }
     }
@@ -3346,8 +3390,9 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
                 const elapsed = Math.max(0, Math.round((Date.now() - this.busyStart) / 1000))
                 const mm = Math.floor(elapsed / 60); const ss = String(elapsed % 60).padStart(2, '0')
                 if (this.state.seriesStep) return this.renderSeriesProgress(this.state.seriesStep, messages, mm + ':' + ss)
-                const m = /page (\d+) of (\d+)/i.exec(this.state.statusRaw || '')
-                const frac = m ? Math.min(0.97, (parseInt(m[1], 10) - 1) / (parseInt(m[2], 10) + 1)) : -1
+                const sv: any = this.state.statusVals
+                const paged = (this.state.statusKey === 'progExportingPage' || this.state.statusKey === 'progLegendPage') && sv && Number(sv.n) > 0
+                const frac = paged ? Math.min(0.97, (Number(sv.i) - 1) / (Number(sv.n) + 1)) : -1
                 return (
                   <li className='pd-q-row pd-q-active pd-q-busy'>
                     <div className='pd-q-busyline'>
@@ -3363,6 +3408,13 @@ export default class Widget extends React.PureComponent<AllWidgetProps<IMConfig>
                     {elapsed > 20 && (
                       <div className='pd-q-slow'>{messages.exportSlowNotice}</div>
                     )}
+                    <div className='pd-sp-actions'>
+                      <Button size='sm' type='tertiary' disabled={this.exportCancelled}
+                        aria-label={messages.exportCancelTip}
+                        onClick={this.cancelExport}>
+                        {this.exportCancelled ? messages.exportCancelling : messages.seriesCancel}
+                      </Button>
+                    </div>
                   </li>
                 )
               })()}

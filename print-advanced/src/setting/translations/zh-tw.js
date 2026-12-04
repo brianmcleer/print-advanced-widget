@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt( 大格式)",
         layout: "{layout}",
         bold: "+ 粗体",
+        setErrXml: "檔案不是有效的 XML。",
+        setErrXmlRoot: "這不是 Print Advanced 設定 (找不到根元素 {root})。",
+        setErrFontFamily: "無法從此輸入讀取字型系列。",
+        setErrRateLimit: "已達 GitHub API 限制 (每個網路每小時 60 次查詢)。請稍候，或將 TTF 的 Raw URL 直接貼到下方欄位。",
+        setErrFontNotFound: "在 Google Fonts 存放庫中找不到「{family}」。",
+        setErrNoTtf: "找不到「{family}」的 .ttf 檔案。",
+        setFontVariableNote: "(可變字重 TTF；粗體文字會以一般字重列印)",
+        setFontImported: "已匯入 {family}。{note} 它會出現在「進階選項」的「字型」清單中。如果尚未出現，請儲存應用程式以重新載入 Widget。",
+        setFontImportedBold: "已匯入 {family} (一般和粗體)。{note} 它會出現在「進階選項」的「字型」清單中。如果尚未出現，請儲存應用程式以重新載入 Widget。",
+        setErrReadFile: "無法讀取 {name}。",
+        setErrImage: "無法讀取該影像。",
+        setErrImageFormat: "無法讀取該影像 (格式不受支援?)。",
         printAdvancedConfigVersion1: "PrintAdvancedConfig 版本=\"1\"...>"
       })
     }

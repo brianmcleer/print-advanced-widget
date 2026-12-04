@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (suurformaat)",
         layout: "{layout}",
         bold: "+ julge",
+        setErrXml: "Fail ei ole kehtiv XML.",
+        setErrXmlRoot: "See ei ole Print Advanced'i konfiguratsioon (juurelementi {root} ei leitud).",
+        setErrFontFamily: "Sellest sisendist ei õnnestunud fondiperet lugeda.",
+        setErrRateLimit: "GitHubi API piirang on täis (60 päringut tunnis võrgu kohta). Oodake veidi või kleepige TTF-faili Raw-URL otse allolevatele väljadele.",
+        setErrFontNotFound: "Fonti \"{family}\" ei leitud Google Fontsi hoidlast.",
+        setErrNoTtf: "Fondi \"{family}\" jaoks ei leitud .ttf-faile.",
+        setFontVariableNote: "(muutuva paksusega TTF; paks tekst trükitakse tavapaksusega)",
+        setFontImported: "{family} imporditi.{note} See kuvatakse täpsemate valikute loendis Font. Kui seda veel pole, salvestage rakendus, et vidin uuesti laaditaks.",
+        setFontImportedBold: "{family} imporditi (tavaline ja paks).{note} See kuvatakse täpsemate valikute loendis Font. Kui seda veel pole, salvestage rakendus, et vidin uuesti laaditaks.",
+        setErrReadFile: "Faili {name} ei õnnestunud lugeda.",
+        setErrImage: "Pilti ei õnnestunud lugeda.",
+        setErrImageFormat: "Pilti ei õnnestunud lugeda (toetamata vorming?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version=\"1\" ...>"
       })
     }

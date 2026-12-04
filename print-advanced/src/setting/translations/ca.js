@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (formats alt)",
         layout: "{layout}",
         bold: "+ negreta",
+        setErrXml: "El fitxer no és un XML vàlid.",
+        setErrXmlRoot: "No és una configuració de Print Advanced (no s'ha trobat l'element arrel {root}).",
+        setErrFontFamily: "No s'ha pogut llegir cap família de tipus de lletra d'aquesta entrada.",
+        setErrRateLimit: "S'ha arribat al límit de l'API de GitHub (60 consultes per hora per xarxa). Espereu una mica o enganxeu l'URL Raw del TTF directament als camps de sota.",
+        setErrFontNotFound: "No s'ha trobat \"{family}\" al repositori de Google Fonts.",
+        setErrNoTtf: "No s'han trobat fitxers .ttf per a \"{family}\".",
+        setFontVariableNote: "(TTF de pes variable; el text en negreta s'imprimeix amb pes normal)",
+        setFontImported: "S'ha importat {family}.{note} Apareix a la llista Tipus de lletra d'Opcions avançades. Si encara no hi és, deseu l'aplicació perquè el widget es torni a carregar.",
+        setFontImportedBold: "S'ha importat {family} (normal i negreta).{note} Apareix a la llista Tipus de lletra d'Opcions avançades. Si encara no hi és, deseu l'aplicació perquè el widget es torni a carregar.",
+        setErrReadFile: "No s'ha pogut llegir {name}.",
+        setErrImage: "No s'ha pogut llegir aquesta imatge.",
+        setErrImageFormat: "No s'ha pogut llegir aquesta imatge (format no admès?).",
         printAdvancedConfigVersion1: "Imprimeix la versió=\" 1,\"...>"
       })
     }

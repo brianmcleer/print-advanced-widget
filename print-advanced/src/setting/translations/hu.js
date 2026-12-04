@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (nagyformátumú)",
         layout: "{layout}",
         bold: "+ félkövér",
+        setErrXml: "A fájl nem érvényes XML.",
+        setErrXmlRoot: "Ez nem Print Advanced konfiguráció (a(z) {root} gyökérelem nem található).",
+        setErrFontFamily: "Ebből a bemenetből nem olvasható ki betűcsalád.",
+        setErrRateLimit: "Elérte a GitHub API korlátját (hálózatonként óránként 60 lekérdezés). Várjon egy kicsit, vagy illessze be a TTF Raw URL-jét közvetlenül az alábbi mezőkbe.",
+        setErrFontNotFound: "A(z) \"{family}\" nem található a Google Fonts tárolóban.",
+        setErrNoTtf: "Nem található .ttf fájl ehhez: \"{family}\".",
+        setFontVariableNote: "(változó vastagságú TTF; a félkövér szöveg normál vastagsággal nyomtatódik)",
+        setFontImported: "{family} importálva.{note} Megjelenik a Betűtípus listában a Speciális beállítások alatt. Ha még nincs ott, mentse az alkalmazást, hogy a widget újratöltődjön.",
+        setFontImportedBold: "{family} importálva (normál és félkövér).{note} Megjelenik a Betűtípus listában a Speciális beállítások alatt. Ha még nincs ott, mentse az alkalmazást, hogy a widget újratöltődjön.",
+        setErrReadFile: "Nem sikerült beolvasni: {name}.",
+        setErrImage: "Nem sikerült beolvasni a képet.",
+        setErrImageFormat: "Nem sikerült beolvasni a képet (nem támogatott formátum?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version = \"1\"... >"
       })
     }

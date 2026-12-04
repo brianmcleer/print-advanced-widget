@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 пункта (големи формати)",
         layout: "{layout}",
         bold: "+ получер",
+        setErrXml: "Файлът не е валиден XML.",
+        setErrXmlRoot: "Това не е конфигурация на Print Advanced (не е намерен основният елемент {root}).",
+        setErrFontFamily: "От тези данни не може да се прочете семейство шрифтове.",
+        setErrRateLimit: "Достигнат е лимитът на GitHub API (60 заявки на час на мрежа). Изчакайте малко или поставете Raw URL адреса на TTF директно в полетата по-долу.",
+        setErrFontNotFound: "„{family}“ не е намерен в хранилището на Google Fonts.",
+        setErrNoTtf: "Не са намерени .ttf файлове за „{family}“.",
+        setFontVariableNote: "(TTF с променлива плътност; удебеленият текст се отпечатва с нормална плътност)",
+        setFontImported: "{family} е импортиран.{note} Появява се в списъка Шрифт в Разширени опции. Ако още го няма, запазете приложението, за да се презареди уиджетът.",
+        setFontImportedBold: "{family} е импортиран (нормален и удебелен).{note} Появява се в списъка Шрифт в Разширени опции. Ако още го няма, запазете приложението, за да се презареди уиджетът.",
+        setErrReadFile: "{name} не може да се прочете.",
+        setErrImage: "Изображението не може да се прочете.",
+        setErrImageFormat: "Изображението не може да се прочете (неподдържан формат?).",
         printAdvancedConfigVersion1: "Print AdvancedConfig version=\"1\" ...>"
       })
     }

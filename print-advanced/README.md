@@ -1,6 +1,6 @@
 # Print Advanced
 
-An advanced print widget for ArcGIS Experience Builder Developer Edition (1.19 to 1.21, React 19). It reproduces an ArcGIS Pro layout (.pagx) in the browser and exports it, with no print service required. An optional Esri print service path is also included for server side layouts.
+An advanced print widget for ArcGIS Experience Builder Developer Edition (1.19 to 1.22, React 19). It reproduces an ArcGIS Pro layout (.pagx) in the browser and exports it, with no print service required. An optional Esri print service path is also included for server side layouts.
 
 Author: Brian McLeer, City of Grand Junction, CO.
 
@@ -56,7 +56,7 @@ remaining available when printing; embedding remains the portable option.
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19 to 1.21 (React 19). EB 1.18 and earlier (React 18) are not supported.
+- ArcGIS Experience Builder Developer Edition 1.19 to 1.22 (React 19). EB 1.18 and earlier (React 18) are not supported.
 - The widget dependencies (jspdf, upng-js, utif, gifenc) are declared in package.json and are installed automatically by the standard client install described below. No per package commands are needed.
 
 ## Install

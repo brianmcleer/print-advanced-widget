@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (large formatları)",
         layout: "{layout}",
         bold: "+ cesur",
+        setErrXml: "Dosya geçerli bir XML değil.",
+        setErrXmlRoot: "Bu bir Print Advanced yapılandırması değil ({root} kök öğesi bulunamadı).",
+        setErrFontFamily: "Bu girdiden bir yazı tipi ailesi okunamadı.",
+        setErrRateLimit: "GitHub API sınırına ulaşıldı (ağ başına saatte 60 sorgu). Biraz bekleyin veya TTF dosyasının Raw URL'sini doğrudan aşağıdaki alanlara yapıştırın.",
+        setErrFontNotFound: "\"{family}\" Google Fonts deposunda bulunamadı.",
+        setErrNoTtf: "\"{family}\" için .ttf dosyası bulunamadı.",
+        setFontVariableNote: "(değişken kalınlıkta TTF; kalın metin normal kalınlıkta yazdırılır)",
+        setFontImported: "{family} içe aktarıldı.{note} Gelişmiş seçenekler altındaki Yazı tipi listesinde görünür. Henüz orada değilse, widget'ın yeniden yüklenmesi için uygulamayı kaydedin.",
+        setFontImportedBold: "{family} içe aktarıldı (normal ve kalın).{note} Gelişmiş seçenekler altındaki Yazı tipi listesinde görünür. Henüz orada değilse, widget'ın yeniden yüklenmesi için uygulamayı kaydedin.",
+        setErrReadFile: "{name} okunamadı.",
+        setErrImage: "Bu görüntü okunamadı.",
+        setErrImageFormat: "Bu görüntü okunamadı (desteklenmeyen biçim?).",
         printAdvancedConfigVersion1: "YazdırAdvancedConfig version=\"\" ...>"
       })
     }

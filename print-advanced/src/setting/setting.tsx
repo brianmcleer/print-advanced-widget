@@ -142,7 +142,7 @@ function parseConfigXml(xml: string): CfgNode {
         if (name === undefined) continue // prolog / comment / declaration: skip
         if (m[1] === '/') { // closing tag
             const node = stack.pop()
-            if (!node || node.tag !== name) throw new Error('The file is not valid XML.')
+            if (!node || node.tag !== name) throw new Error(__t('setErrXml'))
             if (!stack.length) root = node
             continue
         }
@@ -155,7 +155,7 @@ function parseConfigXml(xml: string): CfgNode {
         if (m[4] === '/') { if (!stack.length) root = node } // self-closing element
         else stack.push(node)
     }
-    if (stack.length || !root) throw new Error('The file is not valid XML.')
+    if (stack.length || !root) throw new Error(__t('setErrXml'))
     return root
 }
 
@@ -178,7 +178,7 @@ function nodeToValue(node: CfgNode): any {
 function xmlToConfig(xmlString: string): any {
     const root = parseConfigXml(xmlString)
     if (root.tag !== XML_ROOT && root.tag !== 'PrintDesignerConfig') {
-        throw new Error('This is not a Print Advanced configuration (root <' + XML_ROOT + '> not found).')
+        throw new Error(__t('setErrXmlRoot', { root: XML_ROOT }))
     }
     return nodeToValue(root)
 }
@@ -497,7 +497,7 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
             family = family.replace(/^https?:\/\/\S*$/, '').trim() || q.trim()
             const slug = family.toLowerCase().replace(/[^a-z0-9]/g, '')
             const compact = family.replace(/\s+/g, '')
-            if (!slug) throw new Error('Could not read a font family from that input.')
+            if (!slug) throw new Error(__t('setErrFontFamily'))
 
             let listing: any[] | null = null
             let basePath = ''
@@ -508,9 +508,9 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
                 if (r.status === 403) { rateLimited = true; break }
             }
             if (rateLimited) {
-                throw new Error('GitHub API rate limit reached (60 lookups/hour per network). Wait a bit, or paste the TTF Raw URL directly into the fields below.')
+                throw new Error(__t('setErrRateLimit'))
             }
-            if (!listing) throw new Error(`"${family}" was not found in the Google Fonts repository.`)
+            if (!listing) throw new Error(__t('setErrFontNotFound', { family }))
 
             let files = listing
             if (listing.some((e: any) => e.type === 'dir' && e.name === 'static')) {
@@ -518,7 +518,7 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
                 if (r2.ok) files = await r2.json()
             }
             const ttfs = files.filter((e: any) => e.type === 'file' && /\.ttf$/i.test(e.name))
-            if (!ttfs.length) throw new Error(`No .ttf files found for "${family}".`)
+            if (!ttfs.length) throw new Error(__t('setErrNoTtf', { family }))
 
             const exact = (suffix: string): any =>
                 ttfs.find((e: any) => e.name.toLowerCase() === (compact + suffix).toLowerCase())
@@ -530,13 +530,13 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
                 // variable-font-only family: single file for all weights
                 reg = ttfs.find((e: any) => /\[[^\]]*wght[^\]]*\]\.ttf$/i.test(e.name)) || ttfs[0]
                 bold = undefined
-                note = ' (variable-weight TTF; bold text renders in regular weight)'
+                note = __t('setFontVariableNote')
             }
 
             this.addCustomFont({ name: family, url: reg.download_url, ...(bold ? { boldUrl: bold.download_url } : {}) })
             this.setState({
                 fontImportBusy: false,
-                fontImportMsg: `Imported ${family}${bold ? ' (regular + bold)' : ''}.${note} It appears in the widget's Font list (Advanced options); if it isn't there yet, save the app so the widget reloads.`
+                fontImportMsg: __t(bold ? 'setFontImportedBold' : 'setFontImported', { family, note: note ? ' ' + note : '' })
             })
         } catch (e: any) {
             this.setState({ fontImportBusy: false, fontImportMsg: (e && e.message) || __t("importFailed") })
@@ -627,7 +627,7 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
         if (!file) return
         this.normalizeImage(file, (dataUrl) => {
             if (dataUrl) this.setDefaultLogo(dataUrl)
-            else this.setState({ importError: 'Could not read that image.' })
+            else this.setState({ importError: __t('setErrImage') })
         })
     }
 
@@ -779,7 +779,7 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
         return new Promise((resolve, reject) => {
             const reader = new FileReader()
             reader.onload = () => resolve(String(reader.result))
-            reader.onerror = () => reject(new Error('Could not read ' + file.name + '.'))
+            reader.onerror = () => reject(new Error(__t('setErrReadFile', { name: file.name })))
             reader.readAsText(file)
         })
     }
@@ -893,7 +893,7 @@ export default class Setting extends React.PureComponent<AllWidgetSettingProps<I
         if (!file || !editing || idx < 0) return
 
         this.normalizeImage(file, (dataUrl) => {
-            if (!dataUrl) { this.setState({ importError: 'Could not read that image (unsupported format?).' }); return }
+            if (!dataUrl) { this.setState({ importError: __t('setErrImageFormat') }); return }
             const elements = editing.elements.map((el, i) =>
                 i === idx && el.type === 'picture' ? { ...el, dataUrl } : el
             )

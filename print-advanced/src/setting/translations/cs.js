@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 bodů (velké formáty)",
         layout: "{layout}",
         bold: "+ tučně",
+        setErrXml: "Soubor není platný XML.",
+        setErrXmlRoot: "Nejde o konfiguraci Print Advanced (kořenový prvek {root} nebyl nalezen).",
+        setErrFontFamily: "Z tohoto vstupu nelze přečíst rodinu písma.",
+        setErrRateLimit: "Dosažen limit GitHub API (60 dotazů za hodinu na síť). Chvíli počkejte nebo vložte adresu Raw souboru TTF přímo do polí níže.",
+        setErrFontNotFound: "\"{family}\" nebylo v repozitáři Google Fonts nalezeno.",
+        setErrNoTtf: "Pro \"{family}\" nebyly nalezeny žádné soubory .ttf.",
+        setFontVariableNote: "(TTF s proměnnou tloušťkou; tučný text se tiskne normální tloušťkou)",
+        setFontImported: "Písmo {family} bylo importováno.{note} Najdete ho v seznamu Písmo v Rozšířených možnostech. Pokud tam zatím není, uložte aplikaci, aby se widget znovu načetl.",
+        setFontImportedBold: "Písmo {family} bylo importováno (normální a tučné).{note} Najdete ho v seznamu Písmo v Rozšířených možnostech. Pokud tam zatím není, uložte aplikaci, aby se widget znovu načetl.",
+        setErrReadFile: "Soubor {name} nelze přečíst.",
+        setErrImage: "Obrázek nelze přečíst.",
+        setErrImageFormat: "Obrázek nelze přečíst (nepodporovaný formát?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig verze = \"1\"... >"
       })
     }

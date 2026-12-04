@@ -2,6 +2,26 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.17.1 (2026-12-04)
+
+Esri check for Experience Builder 1.22 (ArcGIS Maps SDK for JavaScript 5.2.0, `@arcgis/core` from `client\pnpm-lock.yaml`). See `docs/esri-guidance.md`.
+
+- Fixed: page names for one page per feature now follow Esri's label order when you have not picked a field: the first field in the layer's popup title, then the first column of its attribute table, then its label field, then its display field. Before, the display field came first, which is often empty or an id.
+- Fixed: the feature lookups for one page per feature can be cancelled. A newer lookup stops the old one, Cancel stops the export's lookup, and closing the widget stops anything still running. A cancelled lookup is no longer treated as a failed layer.
+- Fixed: the flash on a newly finished file and the progress bar slide stop when the system asks for reduced motion.
+- Fixed: an export's own requests can be cancelled too. The vector layer queries, the legend's feature counts and REST legend requests, legend images and custom font downloads all carry the export's cancel signal, so the series Cancel button (and closing the widget) stops them instead of letting them run on. A single export also stops between capture and compose when the widget closes.
+- Added: a Cancel button under the progress bar for single exports and print service jobs, like the map series one. It stops the capture wait, the layer and legend requests and the print service request; nothing downloads and a note says so.
+- Added: the page preview's requests are cancelled when an export starts or the widget closes, and a cancelled preview keeps its last picture.
+- Fixed: text in scripts the built-in PDF fonts cannot draw (Cyrillic, Greek, Arabic, Hebrew, Thai, CJK, Vietnamese, many Central European letters) printed as broken characters in PDFs without a custom font: map titles, author, copyright, field values, legend labels, grid and series labels. The browser now draws that text, with its own fonts and shaping (right-to-left included), into a sharp transparent picture placed exactly where the text goes. Latin-1 text stays real PDF text. Text drawn this way cannot be selected or searched; a custom font keeps it as text.
+- Translated: the page labels printed on map series sheets ("Page 3", "Page 3 of 12", "(Index)") follow the app language in every output.
+- Translated: PDF and SVG layer names (Map, Grid, Legend, North arrow and scale bar and the rest). PDF layer names that are not plain ASCII are now written as Unicode text strings, so readers show them correctly; before, any non-ASCII character was dropped.
+- Translated: the notes under Details (layer drawn as a picture and each reason, legend truncated, grid or graticule skipped, KMZ fallback, map still drawing) and the renderer's error messages (capture failed, no map frame, custom font problems, SVGZ, AIX). 59 new strings in all 39 languages.
+- Changed: the renderer now reports progress as message keys with values, translated where they are made. The widget reads progress (page 3 of 12, the series tile highlight, the progress bar) from the key and its values instead of matching English text, so a reworded message can no longer fall back to English or break the bar.
+- Translated: the settings panel's remaining English: XML import errors, the Google Fonts import messages and errors, and image read errors.
+- Help guide: Cancel for any export, and how non-Latin text prints in PDFs. 17 more strings in all 39 languages.
+- `package-lock.json` version brought in line with `manifest.json` and `package.json`.
+- READMEs now say Experience Builder 1.19 to 1.22.
+
 ## 1.17.0 (2026-11-23)
 
 - Changed: the legend model used to build the printed legend now comes from a headless Maps SDK `arcgis-legend` component instead of the `Legend` widget class. Reason: Esri deprecated the widgets in the ArcGIS Maps SDK for JavaScript at version 5.0 and plans to remove them as early as Q1 2027, so anything built on them stops working on an Experience Builder release that ships without them. See [Deprecation: Widgets in ArcGIS Maps SDK for JavaScript](https://support.esri.com/en-us/knowledge-base/deprecation-widgets-in-arcgis-maps-sdk-for-javascript-000040437).

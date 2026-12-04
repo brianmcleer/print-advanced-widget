@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (grote formaten)",
         layout: "{layout}",
         bold: "+ vet",
+        setErrXml: "Het bestand is geen geldige XML.",
+        setErrXmlRoot: "Dit is geen Print Advanced-configuratie (hoofdelement {root} niet gevonden).",
+        setErrFontFamily: "Kan uit deze invoer geen lettertypefamilie lezen.",
+        setErrRateLimit: "GitHub API-limiet bereikt (60 zoekopdrachten per uur per netwerk). Wacht even of plak de Raw-URL van de TTF direct in de velden hieronder.",
+        setErrFontNotFound: "\"{family}\" is niet gevonden in de Google Fonts-repository.",
+        setErrNoTtf: "Geen .ttf-bestanden gevonden voor \"{family}\".",
+        setFontVariableNote: "(TTF met variabel gewicht; vetgedrukte tekst wordt in normaal gewicht afgedrukt)",
+        setFontImported: "{family} geïmporteerd.{note} Het staat in de lijst Lettertype onder Geavanceerde opties. Staat het er nog niet, sla de app dan op zodat de widget opnieuw laadt.",
+        setFontImportedBold: "{family} geïmporteerd (normaal en vet).{note} Het staat in de lijst Lettertype onder Geavanceerde opties. Staat het er nog niet, sla de app dan op zodat de widget opnieuw laadt.",
+        setErrReadFile: "Kan {name} niet lezen.",
+        setErrImage: "Kan die afbeelding niet lezen.",
+        setErrImageFormat: "Kan die afbeelding niet lezen (niet-ondersteund formaat?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig versie=\"1\" ...>"
       })
     }

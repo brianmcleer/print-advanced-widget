@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pkt (duże formaty)",
         layout: "{layout}",
         bold: "+ pogrubiona",
+        setErrXml: "Plik nie jest prawidłowym XML.",
+        setErrXmlRoot: "To nie jest konfiguracja Print Advanced (nie znaleziono elementu głównego {root}).",
+        setErrFontFamily: "Nie udało się odczytać rodziny czcionek z tych danych.",
+        setErrRateLimit: "Osiągnięto limit API GitHub (60 zapytań na godzinę na sieć). Odczekaj chwilę albo wklej adres Raw pliku TTF bezpośrednio w pola poniżej.",
+        setErrFontNotFound: "Nie znaleziono \"{family}\" w repozytorium Google Fonts.",
+        setErrNoTtf: "Nie znaleziono plików .ttf dla \"{family}\".",
+        setFontVariableNote: "(TTF o zmiennej grubości; tekst pogrubiony drukuje się zwykłą grubością)",
+        setFontImported: "Zaimportowano {family}.{note} Pojawia się na liście Czcionka w Opcjach zaawansowanych. Jeśli jeszcze jej tam nie ma, zapisz aplikację, aby widżet się przeładował.",
+        setFontImportedBold: "Zaimportowano {family} (zwykła i pogrubiona).{note} Pojawia się na liście Czcionka w Opcjach zaawansowanych. Jeśli jeszcze jej tam nie ma, zapisz aplikację, aby widżet się przeładował.",
+        setErrReadFile: "Nie udało się odczytać {name}.",
+        setErrImage: "Nie udało się odczytać tego obrazu.",
+        setErrImageFormat: "Nie udało się odczytać tego obrazu (nieobsługiwany format?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version = \"1\"... >"
       })
     }

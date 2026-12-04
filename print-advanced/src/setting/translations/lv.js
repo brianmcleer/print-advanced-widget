@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (lieli formāti)",
         layout: "{layout}",
         bold: "+ treknraksts",
+        setErrXml: "Fails nav derīgs XML.",
+        setErrXmlRoot: "Šī nav Print Advanced konfigurācija (saknes elements {root} netika atrasts).",
+        setErrFontFamily: "No šīs ievades nevarēja nolasīt fontu saimi.",
+        setErrRateLimit: "Sasniegts GitHub API ierobežojums (60 vaicājumi stundā vienā tīklā). Nedaudz uzgaidiet vai ielīmējiet TTF Raw URL tieši tālāk esošajos laukos.",
+        setErrFontNotFound: "\"{family}\" netika atrasts Google Fonts krātuvē.",
+        setErrNoTtf: "Fontam \"{family}\" netika atrasti .ttf faili.",
+        setFontVariableNote: "(mainīga biezuma TTF; treknrakstā teksts tiek drukāts parastā biezumā)",
+        setFontImported: "{family} importēts.{note} Tas parādās saraksta Fonts sadaļā Papildu opcijas. Ja tā tur vēl nav, saglabājiet lietotni, lai logrīks tiktu pārlādēts.",
+        setFontImportedBold: "{family} importēts (parasts un treknraksts).{note} Tas parādās saraksta Fonts sadaļā Papildu opcijas. Ja tā tur vēl nav, saglabājiet lietotni, lai logrīks tiktu pārlādēts.",
+        setErrReadFile: "Nevarēja nolasīt {name}.",
+        setErrImage: "Nevarēja nolasīt attēlu.",
+        setErrImageFormat: "Nevarēja nolasīt attēlu (neatbalstīts formāts?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version=\"1\" ...>"
       })
     }

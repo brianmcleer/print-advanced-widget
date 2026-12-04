@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (các định dạng lớn)",
         layout: "{layout}",
         bold: "+ đậm",
+        setErrXml: "Tệp không phải XML hợp lệ.",
+        setErrXmlRoot: "Đây không phải cấu hình Print Advanced (không tìm thấy phần tử gốc {root}).",
+        setErrFontFamily: "Không đọc được họ phông chữ từ dữ liệu nhập đó.",
+        setErrRateLimit: "Đã đạt giới hạn API GitHub (60 lượt tra cứu mỗi giờ cho mỗi mạng). Hãy đợi một chút hoặc dán URL Raw của tệp TTF trực tiếp vào các ô bên dưới.",
+        setErrFontNotFound: "Không tìm thấy \"{family}\" trong kho Google Fonts.",
+        setErrNoTtf: "Không tìm thấy tệp .ttf nào cho \"{family}\".",
+        setFontVariableNote: "(TTF độ đậm biến thiên; chữ đậm được in với độ đậm thường)",
+        setFontImported: "Đã nhập {family}.{note} Phông xuất hiện trong danh sách Phông chữ ở Tùy chọn nâng cao. Nếu chưa thấy, hãy lưu ứng dụng để tiện ích tải lại.",
+        setFontImportedBold: "Đã nhập {family} (thường và đậm).{note} Phông xuất hiện trong danh sách Phông chữ ở Tùy chọn nâng cao. Nếu chưa thấy, hãy lưu ứng dụng để tiện ích tải lại.",
+        setErrReadFile: "Không đọc được {name}.",
+        setErrImage: "Không đọc được hình ảnh đó.",
+        setErrImageFormat: "Không đọc được hình ảnh đó (định dạng không được hỗ trợ?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig phiên bản = \"1\" ...>"
       })
     }

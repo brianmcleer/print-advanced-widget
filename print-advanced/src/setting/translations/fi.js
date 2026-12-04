@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (suuret muodot)",
         layout: "{layout}",
         bold: "+ lihava",
+        setErrXml: "Tiedosto ei ole kelvollista XML:ää.",
+        setErrXmlRoot: "Tämä ei ole Print Advanced -määritys (juurielementtiä {root} ei löytynyt).",
+        setErrFontFamily: "Fonttiperhettä ei voitu lukea tästä syötteestä.",
+        setErrRateLimit: "GitHub API -raja saavutettu (60 hakua tunnissa verkkoa kohden). Odota hetki tai liitä TTF-tiedoston Raw-URL suoraan alla oleviin kenttiin.",
+        setErrFontNotFound: "Kohdetta \"{family}\" ei löytynyt Google Fonts -repositoriosta.",
+        setErrNoTtf: "Fontille \"{family}\" ei löytynyt .ttf-tiedostoja.",
+        setFontVariableNote: "(muuttuvapainoinen TTF; lihavoitu teksti tulostuu normaalilla painolla)",
+        setFontImported: "{family} tuotiin.{note} Se näkyy Lisäasetusten Fontti-luettelossa. Jos se ei vielä näy, tallenna sovellus, jotta pienoisohjelma latautuu uudelleen.",
+        setFontImportedBold: "{family} tuotiin (normaali ja lihavoitu).{note} Se näkyy Lisäasetusten Fontti-luettelossa. Jos se ei vielä näy, tallenna sovellus, jotta pienoisohjelma latautuu uudelleen.",
+        setErrReadFile: "Tiedostoa {name} ei voitu lukea.",
+        setErrImage: "Kuvaa ei voitu lukea.",
+        setErrImageFormat: "Kuvaa ei voitu lukea (muotoa ei tueta?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version=\"1\" ...>"
       })
     }

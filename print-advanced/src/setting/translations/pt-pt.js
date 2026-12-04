@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (grandes formatos)",
         layout: "{layout}",
         bold: "+ negrito",
+        setErrXml: "O ficheiro não é um XML válido.",
+        setErrXmlRoot: "Esta não é uma configuração do Print Advanced (elemento raiz {root} não encontrado).",
+        setErrFontFamily: "Não foi possível ler uma família de tipos de letra a partir dessa entrada.",
+        setErrRateLimit: "Limite da API do GitHub atingido (60 consultas por hora por rede). Aguarde um pouco ou cole o URL Raw do TTF diretamente nos campos abaixo.",
+        setErrFontNotFound: "\"{family}\" não foi encontrado no repositório do Google Fonts.",
+        setErrNoTtf: "Nenhum ficheiro .ttf encontrado para \"{family}\".",
+        setFontVariableNote: "(TTF de peso variável; o texto a negrito é impresso com peso normal)",
+        setFontImported: "{family} importado.{note} Aparece na lista Tipo de letra em Opções avançadas. Se ainda não aparecer, guarde a aplicação para o widget recarregar.",
+        setFontImportedBold: "{family} importado (normal e negrito).{note} Aparece na lista Tipo de letra em Opções avançadas. Se ainda não aparecer, guarde a aplicação para o widget recarregar.",
+        setErrReadFile: "Não foi possível ler {name}.",
+        setErrImage: "Não foi possível ler essa imagem.",
+        setErrImageFormat: "Não foi possível ler essa imagem (formato não suportado?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig versão=\"1\" ...>"
       })
     }

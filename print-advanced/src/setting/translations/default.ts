@@ -333,5 +333,17 @@ export default {
     _24PtLargeFormats: '24 pt (large formats)',
     layout: '{layout}',
     bold: '+ bold',
+    setErrXml: 'The file is not valid XML.',
+    setErrXmlRoot: 'This is not a Print Advanced configuration (root element {root} not found).',
+    setErrFontFamily: 'Could not read a font family from that input.',
+    setErrRateLimit: 'GitHub API rate limit reached (60 lookups an hour per network). Wait a bit, or paste the TTF Raw URL directly into the fields below.',
+    setErrFontNotFound: '"{family}" was not found in the Google Fonts repository.',
+    setErrNoTtf: 'No .ttf files found for "{family}".',
+    setFontVariableNote: '(variable-weight TTF; bold text prints in regular weight)',
+    setFontImported: 'Imported {family}.{note} It appears in the Font list under Advanced options. If it is not there yet, save the app so the widget reloads.',
+    setFontImportedBold: 'Imported {family} (regular and bold).{note} It appears in the Font list under Advanced options. If it is not there yet, save the app so the widget reloads.',
+    setErrReadFile: 'Could not read {name}.',
+    setErrImage: 'Could not read that image.',
+    setErrImageFormat: 'Could not read that image (unsupported format?).',
     printAdvancedConfigVersion1: 'PrintAdvancedConfig version="1" ...>'
 }

@@ -205,6 +205,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       ...when(!!f.pagePreview, 'helpTroublePreview'),
       ...when(f.grid, 'helpTroubleGrid'),
       t('helpTroubleSlow'),
+      t('helpTroubleCancel'),
       ...when(f.series, 'helpTroubleSeriesLimit'),
       ...when(f.series, 'helpTroubleSeries'),
       t('helpTroubleNoDownload'),
@@ -220,7 +221,8 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     body: [
       t('helpTips1'),
       t('helpTips2'),
-      t('helpTips3')
+      t('helpTips3'),
+      t('helpTipsScripts')
     ]
   })
 

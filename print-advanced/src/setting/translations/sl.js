@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (veliki formati)",
         layout: "{layout}",
         bold: "+ krepko",
+        setErrXml: "Datoteka ni veljaven XML.",
+        setErrXmlRoot: "To ni konfiguracija Print Advanced (korenskega elementa {root} ni mogoče najti).",
+        setErrFontFamily: "Iz tega vnosa ni mogoče prebrati družine pisave.",
+        setErrRateLimit: "Dosežena je omejitev API-ja GitHub (60 poizvedb na uro na omrežje). Počakajte malo ali prilepite naslov Raw datoteke TTF neposredno v spodnja polja.",
+        setErrFontNotFound: "\"{family}\" ni bilo mogoče najti v repozitoriju Google Fonts.",
+        setErrNoTtf: "Za \"{family}\" ni bilo najdenih datotek .ttf.",
+        setFontVariableNote: "(TTF s spremenljivo debelino; krepko besedilo se natisne v navadni debelini)",
+        setFontImported: "Pisava {family} je uvožena.{note} Prikaže se na seznamu Pisava v Naprednih možnostih. Če je še ni tam, shranite aplikacijo, da se pripomoček znova naloži.",
+        setFontImportedBold: "Pisava {family} je uvožena (navadna in krepka).{note} Prikaže se na seznamu Pisava v Naprednih možnostih. Če je še ni tam, shranite aplikacijo, da se pripomoček znova naloži.",
+        setErrReadFile: "Datoteke {name} ni mogoče prebrati.",
+        setErrImage: "Slike ni mogoče prebrati.",
+        setErrImageFormat: "Slike ni mogoče prebrati (nepodprta oblika?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig version=\"1\" ...>"
       })
     }

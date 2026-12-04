@@ -11,6 +11,7 @@
  * converts to its own device space.
  */
 import type { jsPDF } from 'jspdf'
+import { __t } from '../i18n-t'
 
 export type ShapeStyle = 'F' | 'S' | 'FD'
 export type TextAlign = 'left' | 'center' | 'right'
@@ -59,6 +60,9 @@ export interface Drawer {
    *  a backend with layers switched off ignores the call. Layers do not
    *  nest: a new begin closes the open layer first. */
   beginLayer? (name: string): void
+  /** False when this output cannot draw the text (built-in PDF fonts and
+   *  non-Latin text). Missing means it can. */
+  canDraw? (s: string): boolean
   /** Close the open layer, if any. */
   endLayer? (): void
   /** Vector path: subpaths of page points; closed adds the closing segment.
@@ -80,9 +84,20 @@ export interface Drawer {
 
 /** PDF literal string for a layer name (ASCII only, escaped). */
 function pdfLit (s: string): string {
-  return '(' + String(s || '').replace(/[^\x20-\x7e]/g, '')
-    .replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)') + ')'
+  const t = String(s || '')
+  // non-ASCII names (a translated layer name) as a UTF-16BE text string,
+  // which every PDF reader shows correctly in its layer panel
+  if (/[^\x20-\x7e]/.test(t)) {
+    let hex = 'FEFF'
+    for (let i = 0; i < t.length; i++) hex += t.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0')
+    return '<' + hex + '>'
+  }
+  return '(' + t.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)') + ')'
 }
+
+/** Characters the built-in PDF fonts (Helvetica, Times, Courier) can draw:
+ *  printable Latin-1. Anything else needs a custom font. */
+export const builtInPdfCanDraw = (s: string): boolean => /^[\x20-\x7e\xa0-\xff]*$/.test(String(s || ''))
 
 /**
  * PDF layers (optional content, ISO 32000 section 8.11) for a jsPDF
@@ -248,7 +263,79 @@ export class PdfDrawer implements Drawer {
   private customName: string | null = null
   setFontFamily (family: DrawerFontFamily): void { this.family = family }
   setCustomFont (name: string | null): void { this.customName = name }
+  /** Every string can be drawn: text the built-in fonts cannot draw goes
+   *  through the picture fallback below. */
+  canDraw (s: string): boolean { return true }
+  private weight: FontWeight = 'normal'
+  private sizePt = 10
+  private color: [number, number, number] = [0, 0, 0]
+  /** True when this string needs the picture fallback: no custom font and
+   *  characters outside what Helvetica, Times and Courier can draw. */
+  private needsPicture (str: string): boolean { return !this.customName && !builtInPdfCanDraw(str) }
+  private measureCtx: CanvasRenderingContext2D | null = null
+  private cssFont (scale: number): string {
+    const w = this.weight === 'bold' ? 'bold ' : this.weight === 'italic' ? 'italic ' : ''
+    return w + (this.sizePt * scale) + 'px ' + CSS_FAMILY[this.family]
+  }
+  /**
+   * Text the built-in PDF fonts cannot draw (Cyrillic, Greek, Arabic,
+   * Hebrew, Thai, CJK, most of Vietnamese and Central European...) is drawn
+   * by the browser, which has fonts and shaping for every script, into a
+   * high-resolution transparent picture placed exactly where the text goes.
+   * It prints and zooms crisply but is not selectable text; set a custom
+   * font in the widget settings for selectable non-Latin text.
+   */
+  private pictureText (str: string, x: number, y: number, align: TextAlign, angleDeg: number,
+    halo: [number, number, number] | null, haloWidthPt: number): void {
+    const SCALE = 6 // pixels per point (432 DPI)
+    try {
+      const c = document.createElement('canvas')
+      const ctx = c.getContext('2d')
+      if (!ctx) throw new Error('no 2d')
+      ctx.font = this.cssFont(SCALE)
+      const rtl = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/.test(str)
+      const m = ctx.measureText(str)
+      const w = m.width
+      const asc = (m.actualBoundingBoxAscent || this.sizePt * SCALE * 0.9) + 2
+      const desc = (m.actualBoundingBoxDescent || this.sizePt * SCALE * 0.25) + 2
+      const pad = (halo ? haloWidthPt * SCALE : 0) + 2 * SCALE
+      // anchor offset along the baseline for the alignment
+      const ax = align === 'center' ? -w / 2 : align === 'right' ? -w : 0
+      // unrotated box corners relative to the anchor (pixels, y down)
+      const box = [[ax - pad, -asc - pad], [ax + w + pad, -asc - pad], [ax + w + pad, desc + pad], [ax - pad, desc + pad]]
+      const t = (angleDeg || 0) * Math.PI / 180
+      const cs = Math.cos(t); const sn = Math.sin(t)
+      const rot = box.map(([px, py]) => [px * cs - py * sn, px * sn + py * cs])
+      const minX = Math.min(...rot.map(p => p[0])); const maxX = Math.max(...rot.map(p => p[0]))
+      const minY = Math.min(...rot.map(p => p[1])); const maxY = Math.max(...rot.map(p => p[1]))
+      c.width = Math.max(1, Math.ceil(maxX - minX))
+      c.height = Math.max(1, Math.ceil(maxY - minY))
+      ctx.font = this.cssFont(SCALE)
+      ctx.textBaseline = 'alphabetic'
+      ctx.textAlign = 'left'
+      try { (ctx as any).direction = rtl ? 'rtl' : 'ltr' } catch (e) { /* older canvas */ }
+      ctx.translate(-minX, -minY)
+      ctx.rotate(t)
+      // with direction rtl the start is the right edge: draw from the box's left
+      const drawX = rtl ? ax + w : ax
+      if (rtl) ctx.textAlign = 'right'
+      if (halo && haloWidthPt > 0) {
+        ctx.lineJoin = 'round'
+        ctx.lineWidth = haloWidthPt * SCALE
+        ctx.strokeStyle = 'rgb(' + halo.join(',') + ')'
+        ctx.strokeText(str, drawX, 0)
+      }
+      ctx.fillStyle = 'rgb(' + this.color.join(',') + ')'
+      ctx.fillText(str, drawX, 0)
+      this.doc.addImage(c.toDataURL('image/png'), 'PNG', x + minX / SCALE, y + minY / SCALE, c.width / SCALE, c.height / SCALE)
+    } catch (e) {
+      // last resort: the old behavior (built-in font)
+      this.doc.text(str, x, y, align === 'left' ? undefined : { align })
+    }
+  }
   setFont (weight: FontWeight, sizePt: number): void {
+    this.weight = weight
+    this.sizePt = sizePt
     if (this.customName) {
       // custom fonts are registered as 'normal' and 'bold'; italic falls back
       this.doc.setFont(this.customName, weight === 'bold' ? 'bold' : 'normal')
@@ -257,11 +344,13 @@ export class PdfDrawer implements Drawer {
     }
     this.doc.setFontSize(sizePt)
   }
-  setTextColor (r: number, g: number, b: number): void { this.doc.setTextColor(r, g, b) }
+  setTextColor (r: number, g: number, b: number): void { this.color = [r, g, b]; this.doc.setTextColor(r, g, b) }
   text (str: string, x: number, y: number, align: TextAlign = 'left'): void {
+    if (this.needsPicture(str)) { this.pictureText(str, x, y, align, 0, null, 0); return }
     this.doc.text(str, x, y, align === 'left' ? undefined : { align })
   }
   haloText (str: string, x: number, y: number, align: TextAlign, halo: [number, number, number], haloWidthPt: number): void {
+    if (this.needsPicture(str)) { this.pictureText(str, x, y, align, 0, halo, haloWidthPt); return }
     const d: any = this.doc
     try {
       d.setDrawColor(halo[0], halo[1], halo[2])
@@ -272,7 +361,15 @@ export class PdfDrawer implements Drawer {
     } catch (e) { /* halo is best-effort; fill always draws */ }
     this.text(str, x, y, align)
   }
-  textWidth (str: string): number { return this.doc.getTextWidth(str) }
+  textWidth (str: string): number {
+    if (this.needsPicture(str)) {
+      try {
+        if (!this.measureCtx) this.measureCtx = document.createElement('canvas').getContext('2d')
+        if (this.measureCtx) { this.measureCtx.font = this.cssFont(1); return this.measureCtx.measureText(str).width }
+      } catch (e) { /* built-in metrics */ }
+    }
+    return this.doc.getTextWidth(str)
+  }
   private layers: PdfLayers | null = null
   /** Switch PDF layers on for this document (call once, before drawing). */
   enableLayers (): boolean {
@@ -327,6 +424,7 @@ export class PdfDrawer implements Drawer {
     // jsPDF angles are counter-clockwise in PDF space (y up): the page
     // (y down) clockwise angle is the negation
     const angle = -angleDeg
+    if (this.needsPicture(str)) { this.pictureText(str, x, y, 'left', angleDeg, halo, haloWidthPt); return }
     if (halo && haloWidthPt > 0) {
       try {
         d.setDrawColor(halo[0], halo[1], halo[2])
@@ -400,7 +498,7 @@ export class CanvasDrawer implements Drawer {
     this.canvas.width = Math.round(pageWPt * this.s)
     this.canvas.height = Math.round(pageHPt * this.s)
     const ctx = this.canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas 2D context unavailable.')
+    if (!ctx) throw new Error(__t('errCanvas'))
     this.ctx = ctx
     this.ctx.fillStyle = '#ffffff'
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height)
@@ -612,7 +710,7 @@ export class SvgDrawer implements Drawer {
   constructor (private readonly pageWPt: number, private readonly pageHPt: number) {
     const c = document.createElement('canvas')
     const ctx = c.getContext('2d')
-    if (!ctx) throw new Error('Canvas 2D context unavailable.')
+    if (!ctx) throw new Error(__t('errCanvas'))
     this.measurer = ctx
     this.parts.push(
       `<rect x="0" y="0" width="${pageWPt}" height="${pageHPt}" fill="#ffffff"/>`

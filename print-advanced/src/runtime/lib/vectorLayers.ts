@@ -27,6 +27,7 @@
  * McLeer, City of Grand Junction.
  */
 import type { Drawer } from './drawing'
+import { __t } from '../i18n-t'
 
 /** 0-255 channels, alpha 0-1. */
 export type RGBA = [number, number, number, number]
@@ -495,32 +496,32 @@ export interface ResolvedRenderer {
 /** Resolve a renderer into a per-feature symbol function, or a reason it
  *  cannot be reproduced. Pure/exported. */
 export function resolveRenderer (renderer: any): ResolvedRenderer | { reason: string } {
-    if (!renderer) return { reason: 'no renderer' }
+    if (!renderer) return { reason: __t('whyNoRenderer') }
     const t = String(renderer.type || '').toLowerCase()
     const vv: any[] = renderer.visualVariables || []
-    if (vv && vv.length) return { reason: 'visual variables' }
-    if (renderer.valueExpression) return { reason: 'Arcade renderer' }
+    if (vv && vv.length) return { reason: __t('whyVisualVariables') }
+    if (renderer.valueExpression) return { reason: __t('whyArcadeRenderer') }
     if (t === 'simple') {
         const s = mapSymbol(renderer.symbol)
-        if (!s) return { reason: 'unsupported symbol' }
+        if (!s) return { reason: __t('whyUnsupportedSymbol') }
         return { symbolFor: () => s, fields: [] }
     }
     if (t === 'unique-value' || t === 'uniquevalue') {
         const fields = [renderer.field, renderer.field2, renderer.field3].filter((f: any) => !!f).map(String)
-        if (!fields.length) return { reason: 'no renderer field' }
+        if (!fields.length) return { reason: __t('whyNoRendererField') }
         const delim = String(renderer.fieldDelimiter === undefined || renderer.fieldDelimiter === null ? ',' : renderer.fieldDelimiter)
         const map = new Map<string, VSymbol | null>()
         const infos: any[] = renderer.uniqueValueInfos ? (renderer.uniqueValueInfos.toArray ? renderer.uniqueValueInfos.toArray() : renderer.uniqueValueInfos) : []
         for (const info of infos) {
             if (!info) continue
             const s = info.symbol ? mapSymbol(info.symbol) : null
-            if (info.symbol && !s) return { reason: 'unsupported symbol' }
+            if (info.symbol && !s) return { reason: __t('whyUnsupportedSymbol') }
             map.set(String(info.value), s)
         }
         let def: VSymbol | null = null
         if (renderer.defaultSymbol) {
             def = mapSymbol(renderer.defaultSymbol)
-            if (!def) return { reason: 'unsupported symbol' }
+            if (!def) return { reason: __t('whyUnsupportedSymbol') }
         }
         const keyOf = (attrs: any): string => fields.map(f => {
             const v = attrs ? attrs[f] : undefined
@@ -536,13 +537,13 @@ export function resolveRenderer (renderer: any): ResolvedRenderer | { reason: st
         }
     }
     if (t === 'class-breaks' || t === 'classbreaks') {
-        if (!renderer.field) return { reason: 'no renderer field' }
-        if (renderer.normalizationType && renderer.normalizationType !== 'esriNormalizeByNone') return { reason: 'normalized class breaks' }
+        if (!renderer.field) return { reason: __t('whyNoRendererField') }
+        if (renderer.normalizationType && renderer.normalizationType !== 'esriNormalizeByNone') return { reason: __t('whyNormalized') }
         const infos: any[] = renderer.classBreakInfos ? (renderer.classBreakInfos.toArray ? renderer.classBreakInfos.toArray() : renderer.classBreakInfos) : []
         const breaks: Array<{ min: number, max: number, sym: VSymbol | null }> = []
         for (const info of infos) {
             const s = info && info.symbol ? mapSymbol(info.symbol) : null
-            if (info && info.symbol && !s) return { reason: 'unsupported symbol' }
+            if (info && info.symbol && !s) return { reason: __t('whyUnsupportedSymbol') }
             const mn = info && (info.minValue ?? info.classMinValue)
             const mx = info && (info.maxValue ?? info.classMaxValue)
             breaks.push({ min: mn === null || mn === undefined ? -Infinity : Number(mn), max: Number(mx), sym: s })
@@ -550,7 +551,7 @@ export function resolveRenderer (renderer: any): ResolvedRenderer | { reason: st
         let def: VSymbol | null = null
         if (renderer.defaultSymbol) {
             def = mapSymbol(renderer.defaultSymbol)
-            if (!def) return { reason: 'unsupported symbol' }
+            if (!def) return { reason: __t('whyUnsupportedSymbol') }
         }
         const field = String(renderer.field)
         return {
@@ -606,16 +607,16 @@ export type Eligibility =
  *  `skip` = the layer would not draw at all (hidden or out of scale), so it
  *  is neither vectorized nor reported. Pure/exported. */
 export function vectorEligibility (layer: any, scale: number, viewHasTime: boolean): Eligibility {
-    if (!layer) return { ok: false, reason: 'no layer', skip: true }
-    if (!VECTOR_LAYER_TYPES.has(String(layer.type))) return { ok: false, reason: 'layer type', skip: true }
-    if (!effectivelyVisible(layer) || !inScale(layer, scale)) return { ok: false, reason: 'not drawn', skip: true }
-    if (typeof layer.queryFeatures !== 'function') return { ok: false, reason: 'not queryable' }
+    if (!layer) return { ok: false, reason: __t('whyNoLayer'), skip: true }
+    if (!VECTOR_LAYER_TYPES.has(String(layer.type))) return { ok: false, reason: __t('whyLayerType'), skip: true }
+    if (!effectivelyVisible(layer) || !inScale(layer, scale)) return { ok: false, reason: __t('whyNotDrawn'), skip: true }
+    if (typeof layer.queryFeatures !== 'function') return { ok: false, reason: __t('whyNotQueryable') }
     const gt = String(layer.geometryType || '')
     if (['point', 'multipoint', 'polyline', 'polygon'].indexOf(gt) < 0) return { ok: false, reason: gt ? gt + ' geometry' : 'geometry type' }
-    if (layer.featureReduction) return { ok: false, reason: 'clustering' }
-    if (layer.effect || layer.featureEffect) return { ok: false, reason: 'effects' }
-    if (layer.blendMode && layer.blendMode !== 'normal') return { ok: false, reason: 'blend mode' }
-    if (viewHasTime && layer.timeInfo && layer.useViewTime !== false) return { ok: false, reason: 'time filter' }
+    if (layer.featureReduction) return { ok: false, reason: __t('whyClustering') }
+    if (layer.effect || layer.featureEffect) return { ok: false, reason: __t('whyEffects') }
+    if (layer.blendMode && layer.blendMode !== 'normal') return { ok: false, reason: __t('whyBlendMode') }
+    if (viewHasTime && layer.timeInfo && layer.useViewTime !== false) return { ok: false, reason: __t('whyTimeFilter') }
     const r = resolveRenderer(layer.renderer)
     if ('reason' in r) return { ok: false, reason: r.reason }
     const lb = resolveLabels(layer, scale)
@@ -703,15 +704,15 @@ export function resolveLabels (layer: any, scale: number): ResolvedLabels | { re
         let wtest: ((a: any) => boolean) | null = null
         if (lc.where) {
             const cw = compileWhere(String(lc.where))
-            if (!cw) return { reason: 'label filter' }
+            if (!cw) return { reason: __t('whyLabelFilter') }
             wtest = cw.test
             for (const f of cw.fields) if (out.fields.indexOf(f) < 0) out.fields.push(f)
         }
         const ex = parseLabelExpression(lc)
-        if (!ex) return { reason: 'Arcade label expression' }
+        if (!ex) return { reason: __t('whyArcadeLabel') }
         const sym: any = lc.symbol
         const st = symType(sym)
-        if (sym && st !== 'text' && st !== 'esrits') return { reason: 'label symbol' }
+        if (sym && st !== 'text' && st !== 'esrits') return { reason: __t('whyLabelSymbol') }
         const font: any = (sym && sym.font) || {}
         const w = String(font.weight || '').toLowerCase()
         const it = String(font.style || '').toLowerCase()
@@ -762,7 +763,8 @@ export async function queryVectorFeatures (
     outSpatialReference: any,
     maxAllowableOffset: number,
     limit: number,
-    timeoutMs = 20000
+    timeoutMs = 20000,
+    signal?: AbortSignal
 ): Promise<VectorFeature[] | { reason: string }> {
     let timer: any = null
     try {
@@ -782,13 +784,13 @@ export async function queryVectorFeatures (
         q.num = limit + 1
         const TIMED_OUT = {}
         const res: any = await Promise.race([
-            layer.queryFeatures(q),
+            layer.queryFeatures(q, signal ? { signal } : undefined),
             new Promise(resolve => { timer = setTimeout(() => resolve(TIMED_OUT), timeoutMs) })
         ])
-        if (res === TIMED_OUT) return { reason: 'query timed out' }
+        if (res === TIMED_OUT) return { reason: __t('whyQueryTimedOut') }
         const feats: any[] = (res && res.features) || []
-        if (feats.length > limit) return { reason: 'more than ' + limit + ' features' }
-        if (res && res.exceededTransferLimit) return { reason: 'service transfer limit' }
+        if (feats.length > limit) return { reason: __t('whyTooMany', { n: limit.toLocaleString() }) }
+        if (res && res.exceededTransferLimit) return { reason: __t('whyTransferLimit') }
         const out: VectorFeature[] = []
         for (const f of feats) {
             const sym = resolved.symbolFor(f && f.attributes)
@@ -809,7 +811,7 @@ export async function queryVectorFeatures (
         }
         return out
     } catch (e: any) {
-        return { reason: 'query failed' }
+        return { reason: __t('whyQueryFailed') }
     } finally {
         if (timer) clearTimeout(timer)
     }

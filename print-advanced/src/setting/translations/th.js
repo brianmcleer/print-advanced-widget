@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (รูปแบบขนาดใหญ่)",
         layout: "{layout}",
         bold: "ตัวหนา",
+        setErrXml: "ไฟล์ไม่ใช่ XML ที่ถูกต้อง",
+        setErrXmlRoot: "นี่ไม่ใช่การกำหนดค่า Print Advanced (ไม่พบองค์ประกอบราก {root})",
+        setErrFontFamily: "ไม่สามารถอ่านตระกูลฟอนต์จากข้อมูลที่ป้อนได้",
+        setErrRateLimit: "ถึงขีดจำกัด API ของ GitHub แล้ว (60 ครั้งต่อชั่วโมงต่อเครือข่าย) รอสักครู่ หรือวาง Raw URL ของ TTF ลงในช่องด้านล่างโดยตรง",
+        setErrFontNotFound: "ไม่พบ \"{family}\" ในคลัง Google Fonts",
+        setErrNoTtf: "ไม่พบไฟล์ .ttf สำหรับ \"{family}\"",
+        setFontVariableNote: "(TTF แบบความหนาแปรผัน ข้อความตัวหนาจะพิมพ์ด้วยความหนาปกติ)",
+        setFontImported: "นำเข้า {family} แล้ว{note} ฟอนต์จะปรากฏในรายการฟอนต์ใต้ตัวเลือกขั้นสูง หากยังไม่ปรากฏ ให้บันทึกแอปเพื่อให้วิดเจ็ตโหลดใหม่",
+        setFontImportedBold: "นำเข้า {family} แล้ว (ปกติและตัวหนา){note} ฟอนต์จะปรากฏในรายการฟอนต์ใต้ตัวเลือกขั้นสูง หากยังไม่ปรากฏ ให้บันทึกแอปเพื่อให้วิดเจ็ตโหลดใหม่",
+        setErrReadFile: "อ่าน {name} ไม่ได้",
+        setErrImage: "อ่านรูปภาพนั้นไม่ได้",
+        setErrImageFormat: "อ่านรูปภาพนั้นไม่ได้ (รูปแบบไม่รองรับ?)",
         printAdvancedConfigVersion1: "พิมพ์ AdvanedConfig รุ่น = \"1\".>"
       })
     }

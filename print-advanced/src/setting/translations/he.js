@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (large פורמטים)",
         layout: "{layout}",
         bold: "נועז +",
+        setErrXml: "הקובץ אינו XML תקין.",
+        setErrXmlRoot: "זו אינה תצורה של Print Advanced (רכיב השורש {root} לא נמצא).",
+        setErrFontFamily: "לא ניתן לקרוא משפחת גופנים מקלט זה.",
+        setErrRateLimit: "הגעתם למגבלת ה-API של GitHub ‏(60 שאילתות לשעה לכל רשת). המתינו מעט, או הדביקו את כתובת ה-Raw של קובץ ה-TTF ישירות בשדות שלמטה.",
+        setErrFontNotFound: "\"{family}\" לא נמצא במאגר Google Fonts.",
+        setErrNoTtf: "לא נמצאו קובצי .ttf עבור \"{family}\".",
+        setFontVariableNote: "(TTF במשקל משתנה; טקסט מודגש מודפס במשקל רגיל)",
+        setFontImported: "{family} יובא.{note} הוא מופיע ברשימת הגופנים באפשרויות המתקדמות. אם הוא עדיין לא שם, שמרו את היישום כדי שהווידג'ט ייטען מחדש.",
+        setFontImportedBold: "{family} יובא (רגיל ומודגש).{note} הוא מופיע ברשימת הגופנים באפשרויות המתקדמות. אם הוא עדיין לא שם, שמרו את היישום כדי שהווידג'ט ייטען מחדש.",
+        setErrReadFile: "לא ניתן לקרוא את {name}.",
+        setErrImage: "לא ניתן לקרוא את התמונה.",
+        setErrImageFormat: "לא ניתן לקרוא את התמונה (פורמט שאינו נתמך?).",
         printAdvancedConfigVersion1: "PrintedConfig version...>"
       })
     }

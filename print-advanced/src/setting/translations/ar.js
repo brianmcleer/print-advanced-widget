@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (large formats)",
         layout: "{layout}",
         bold: "+ جريئة",
+        setErrXml: "الملف ليس XML صالحًا.",
+        setErrXmlRoot: "هذا ليس تكوينًا لـ Print Advanced (لم يتم العثور على العنصر الجذر {root}).",
+        setErrFontFamily: "تعذرت قراءة عائلة خطوط من هذا الإدخال.",
+        setErrRateLimit: "تم بلوغ حد واجهة GitHub البرمجية (60 استعلامًا في الساعة لكل شبكة). انتظر قليلًا، أو الصق عنوان Raw لملف TTF مباشرة في الحقول أدناه.",
+        setErrFontNotFound: "لم يتم العثور على \"{family}\" في مستودع Google Fonts.",
+        setErrNoTtf: "لم يتم العثور على ملفات .ttf لـ \"{family}\".",
+        setFontVariableNote: "(TTF متغير السُمك؛ يُطبع النص الغامق بسُمك عادي)",
+        setFontImported: "تم استيراد {family}.{note} يظهر في قائمة الخط ضمن الخيارات المتقدمة. إن لم يظهر بعد، احفظ التطبيق لإعادة تحميل عنصر واجهة المستخدم.",
+        setFontImportedBold: "تم استيراد {family} (عادي وغامق).{note} يظهر في قائمة الخط ضمن الخيارات المتقدمة. إن لم يظهر بعد، احفظ التطبيق لإعادة تحميل عنصر واجهة المستخدم.",
+        setErrReadFile: "تعذرت قراءة {name}.",
+        setErrImage: "تعذرت قراءة تلك الصورة.",
+        setErrImageFormat: "تعذرت قراءة تلك الصورة (تنسيق غير مدعوم؟).",
         printAdvancedConfigVersion1: "نسخة مطبوعة"
       })
     }

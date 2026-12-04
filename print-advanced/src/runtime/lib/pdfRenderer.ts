@@ -21,6 +21,9 @@ import { metersPerMapUnit, extentFitScale, resolvePrintedScale, printExtent, Pri
 import * as reactiveUtils from 'esri/core/reactiveUtils'
 import { loadArcGISJSAPIModules } from 'jimu-arcgis'
 // Registers <arcgis-legend> through Experience Builder's shared bundle (nothing is bundled here).
+// TypeScript 6 checks side-effect imports; this package is resolved by
+// Experience Builder's shared bundle at build time, not by tsc.
+// @ts-ignore
 import 'arcgis-map-components'
 import * as symbolUtils from 'esri/symbols/support/symbolUtils'
 import { jsPDF } from 'jspdf'
@@ -28,7 +31,7 @@ import {
     PrintLayout, ScaleBarUnits, ScaleBarStyle, NorthArrowStyle, FontFamily, LayoutElement,
     TextEl, ScaleBarEl, LegendEl, MapFrameEl, PictureEl, NorthArrowEl, LineEl, OverviewConfig, GridConfig, LegendConfig, LegendPatchSize
 } from '../../config'
-import { Drawer, PdfDrawer, CanvasDrawer, SvgDrawer, splitText } from './drawing'
+import { Drawer, PdfDrawer, CanvasDrawer, SvgDrawer, splitText, builtInPdfCanDraw } from './drawing'
 import { VectorLayerData, vectorEligibility, queryVectorFeatures, drawVectorLayer, drawVectorLabels, pageTransform, LabelBoard, pictureUrls } from './vectorLayers'
 
 /* eslint-disable @typescript-eslint/no-var-requires */
@@ -143,6 +146,9 @@ export interface RenderOptions {
     pageName?: string
     /** Internal: map series cancel check, asked before each page. */
     isCancelled?: () => boolean
+    /** Internal: aborts the export's layer queries, legend requests and
+     *  font downloads (series Cancel, or the widget closing). */
+    signal?: AbortSignal
     /** Internal: data-driven page attributes for {field:NAME}. */
     pageFields?: Record<string, string>
     /** Internal: the data-driven page's own feature, drawn as a distinct
@@ -183,7 +189,15 @@ export interface RenderOptions {
     selectionWidthPt?: number
 }
 
-export interface RenderProgress { (message: string): void }
+/** A progress line: `message` is already in the app language; `info`
+ *  names the message key and its values, so callers can read progress
+ *  (page 3 of 12) without parsing text. */
+export interface ProgressInfo { key: string, values?: Record<string, any> }
+export interface RenderProgress { (message: string, info?: ProgressInfo): void }
+/** Arguments for onProgress: the translated line plus its key and values. */
+function P (key: string, values?: Record<string, any>): [string, ProgressInfo] {
+    return [__t(key, values), { key, values }]
+}
 
 /** Structured map series progress: one step per printed page (map sheets,
  *  then the index page, then any legend pages), plus the final save. `done`
@@ -877,6 +891,32 @@ function niceBarDistance(printedScale: number, units: ScaleBarUnits, maxIn: numb
     }
     const barIn = (best * mpu) / (0.0254 * printedScale)
     return { dist: best, barIn }
+}
+
+/** The AbortSignal of the export in progress (renderLayout / renderSeries
+ *  set it for their whole run). Layer queries, legend requests and font
+ *  downloads pass it on, so Cancel or the widget closing stops them
+ *  instead of letting them finish in the background. */
+const signalStack: Array<AbortSignal | undefined> = []
+/** The signal of the innermost run (an export, or a page preview). */
+const curSignal = (): AbortSignal | undefined => signalStack.length ? signalStack[signalStack.length - 1] : undefined
+const sigOpt = (): { signal: AbortSignal } | undefined => { const g = curSignal(); return g ? { signal: g } : undefined }
+/** Resolves when the current run is cancelled (never, when it has no signal),
+ *  so a wait for the map to finish drawing can end early on Cancel. */
+function abortWaiter (): Promise<void> {
+    const g = curSignal()
+    if (!g) return new Promise<void>(() => { /* never */ })
+    if (g.aborted) return Promise.resolve()
+    return new Promise<void>(resolve => g.addEventListener('abort', () => resolve(), { once: true }))
+}
+/** Stop here when the export was cancelled. */
+function abortCheck (): void {
+    const g = curSignal()
+    if (g && g.aborted) throw new Error('EXPORT_CANCELLED')
+}
+/** Translated page text when this output can draw it, else the English. */
+function printable (d: Drawer, translated: string, english: string): string {
+    return (typeof d.canDraw !== 'function' || d.canDraw(translated)) ? translated : english
 }
 
 function downloadBlob(blob: Blob, fileName: string): string {
@@ -1603,7 +1643,12 @@ export function drawSeriesAdjacency(
                 ? (inside ? fx + gap + 1.5 + size * 0.86 : fx - gap - 1.5)
                 : (inside ? fx + fw - gap - 1.5 : fx + fw + gap + size * 0.86)
             const y = fy + fh / 2 + tw / 2
-            if (doc && typeof doc.text === 'function') {
+            if (doc && typeof doc.text === 'function' && !builtInPdfCanDraw(label) && typeof (d as any).textAngle === 'function') {
+                // translated label the built-in fonts cannot draw: the
+                // drawer's picture fallback, turned the same way
+                d.setTextColor(20, 20, 20)
+                ; (d as any).textAngle(label, x, y, -90, [255, 255, 255], 1.6)
+            } else if (doc && typeof doc.text === 'function') {
                 // manual halo for rotated text: white ring then black center
                 doc.setTextColor(255, 255, 255)
                 for (const [ox, oy] of [[-1.2, 0], [1.2, 0], [0, -1.2], [0, 1.2], [-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) {
@@ -1622,10 +1667,10 @@ export function drawSeriesAdjacency(
     const down = n(tile.row + 1, tile.col)
     const left = n(tile.row, tile.col - 1)
     const right = n(tile.row, tile.col + 1)
-    if (up !== undefined) tab('Page ' + up, 'top')
-    if (down !== undefined) tab('Page ' + down, 'bottom')
-    if (left !== undefined) tab('Page ' + left, 'left')
-    if (right !== undefined) tab('Page ' + right, 'right')
+    if (up !== undefined) tab(printable(d, __t('pdfPageN', { n: up }), 'Page ' + up), 'top')
+    if (down !== undefined) tab(printable(d, __t('pdfPageN', { n: down }), 'Page ' + down), 'bottom')
+    if (left !== undefined) tab(printable(d, __t('pdfPageN', { n: left }), 'Page ' + left), 'left')
+    if (right !== undefined) tab(printable(d, __t('pdfPageN', { n: right }), 'Page ' + right), 'right')
 }
 
 /** True when a capture is essentially a blank white image: the telltale
@@ -1721,7 +1766,7 @@ export function drawSeriesPageNumber(
      *  alignment when an adjacent panel has shrunk the map frame. */
     outer?: { xIn: number, wIn: number }
 ): void {
-    const label = 'Page ' + pageIdx + ' of ' + pageCount
+    const label = printable(d, __t('seriesStepPage', { i: pageIdx, n: pageCount }), 'Page ' + pageIdx + ' of ' + pageCount)
     const size = 7
     const mf = getMapFrame(layout)
     const rightPt = Math.max(
@@ -1822,7 +1867,7 @@ export function seriesPageTitle (title: string, i: number, n: number, t: { name?
     return out
 }
 
-export async function renderSeries(
+async function renderSeriesImpl(
     view: MapView,
     layout: PrintLayout,
     title: string,
@@ -1847,9 +1892,9 @@ export async function renderSeries(
     onStep?: (step: SeriesStep) => void
 ): Promise<{ url: string, fileName: string, sizeKb: number, pages: number, warning?: string }> {
     let tiles = series.tiles || []
-    if (!tiles.length) throw new Error('Map series has no pages. Adjust the area or scale.')
+    if (!tiles.length) throw new Error(__t('errSeriesNoPages'))
     const checkCancel = (): void => {
-        if (options.isCancelled && options.isCancelled()) throw new Error('SERIES_CANCELLED')
+        if ((options.isCancelled && options.isCancelled()) || (curSignal() && curSignal()!.aborted)) throw new Error('SERIES_CANCELLED')
     }
     let scaleDenom = series.scaleDenom
     // per-export legend position override, exactly as renderLayout applies it
@@ -1892,7 +1937,7 @@ export async function renderSeries(
             if (options.legendScaleFilter !== false && scaleDenom > 0 && series.kind !== 'features') {
                 const before = legendRows.length
                 legendRows = filterLegendRowsByScale(legendRows, collectLayerScaleRanges(view as any), scaleDenom)
-                if (legendRows.length < before) onProgress('Legend: hid ' + (before - legendRows.length) + ' row(s) not drawn at 1:' + Math.round(scaleDenom).toLocaleString(__locale()) + '.')
+                if (legendRows.length < before) onProgress(...P('progLegendHidScale', { n: before - legendRows.length, scale: Math.round(scaleDenom).toLocaleString(__locale()) }))
             }
             // one legend serves every sheet: judge "in the print area" against
             // the whole series envelope, so a layer on any page stays listed
@@ -1926,7 +1971,7 @@ export async function renderSeries(
         const panel = computeLegendPanel(legendRows, mfFull, legendCfg, otherBoxes)
         if (panel && panel.mapFrame.wIn > 1 && panel.mapFrame.hIn > 1 &&
             panel.box.wIn > 0.9 && panel.box.hIn > 0.9) {
-            onProgress('Placing legend panel beside the map...')
+            onProgress(...P('progLegendPanel'))
             const origFrame = { xIn: mfFull.xIn, yIn: mfFull.yIn, wIn: mfFull.wIn, hIn: mfFull.hIn }
             const mfBorder = (useLayout.elements || []).find(e => (e as LayoutElement).type === 'mapFrame') as MapFrameEl
             useLayout = {
@@ -1988,7 +2033,7 @@ export async function renderSeries(
     for (let i = 0; i < n; i++) {
         checkCancel()
         const t = tiles[i]
-        onProgress('Exporting page ' + (i + 1) + ' of ' + n + '\u2026')
+        onProgress(...P('progExportingPage', { i: i + 1, n }))
         step({ done: i, total: stepTotal, kind: 'sheet', page: i + 1, pageCount: n, name: t.name ? String(t.name) : undefined })
         const tileOpts: RenderOptions = {
             ...options,
@@ -2020,7 +2065,7 @@ export async function renderSeries(
                 const box = overviewBoxIn(mf0, ovCfgS)
                 const mult = Number(ovCfgS.scaleMultiplier) > 0 ? Number(ovCfgS.scaleMultiplier) : 10
                 const ovScale = Number(ovCfgS.fixedScale) > 0 ? Number(ovCfgS.fixedScale) : cap.printedScale * mult
-                onProgress('Rendering overview map for page ' + (i + 1) + '\u2026')
+                onProgress(...P('progOverviewPage', { i: i + 1 }))
                 const ovCap = await captureMapHiRes(
                     view, box.wIn, box.hIn,
                     { ...useLayout, dpi: Math.min(useLayout.dpi || 96, 150) },
@@ -2056,7 +2101,7 @@ export async function renderSeries(
     // It uses the same effective frame (and legend panel, when active) as
     // every other page, so the document composes uniformly end to end.
     checkCancel()
-    onProgress('Creating index page\u2026')
+    onProgress(...P('progIndexPage'))
     step({ done: n, total: stepTotal, kind: 'index', page: 0, pageCount: n })
     let xmin = Infinity; let ymin = Infinity; let xmax = -Infinity; let ymax = -Infinity
     for (const t of tiles) { xmin = Math.min(xmin, t.xmin); ymin = Math.min(ymin, t.ymin); xmax = Math.max(xmax, t.xmax); ymax = Math.max(ymax, t.ymax) }
@@ -2081,7 +2126,7 @@ export async function renderSeries(
     let idxCap = await captureMapHiRes(view, mf0.wIn, mf0.hIn, useLayout, maxImagePx, idxOpts, onProgress)
     try {
         if (await captureLooksBlank(idxCap.dataUrl)) {
-            onProgress('Waiting for basemap tiles on the index page\u2026')
+            onProgress(...P('progIndexWait'))
             await new Promise<void>((r) => setTimeout(r, 5000))
             idxCap = await captureMapHiRes(view, mf0.wIn, mf0.hIn, useLayout, maxImagePx, idxOpts, onProgress)
         }
@@ -2089,7 +2134,7 @@ export async function renderSeries(
     finishSeriesVectors(idxPlan, idxCap, idxOpts, vectorRaster)
     if (vectorRaster.size) {
         const why = Array.from(vectorRaster.entries()).map(([t, r]) => t + ' (' + r + ')').join(', ')
-        warnings.push('Drawn as a picture instead of editable lines and shapes: ' + why + '.')
+        warnings.push(__t('noteRaster', { why }))
     }
     doc.addPage([pageW, pageH].sort((a, b) => a - b) as any, pageW >= pageH ? 'landscape' : 'portrait')
     let idxOptsG: RenderOptions = idxOpts
@@ -2101,12 +2146,13 @@ export async function renderSeries(
             if (gg) idxOptsG = { ...idxOpts, gridGeomOverride: gg }
         } catch (e) { /* index prints without its graticule */ }
     }
-    await composePage(pd, useLayout, idxCap, idxHasLegend ? legendRows : [], (__tc(title || useLayout.name, "map")) + '  (Index)', idxOptsG)
+    const idxSuffix = printable(pd, __t('pdfIndex'), '(Index)')
+    await composePage(pd, useLayout, idxCap, idxHasLegend ? legendRows : [], (__tc(title || useLayout.name, "map")) + '  ' + idxSuffix, idxOptsG)
     pd.beginLayer(PAGE_LAYERS.series)
     drawIndexOverlay(pd, useLayout, idxCap as any, tiles)
     pd.endLayer()
     if (putGeo && await addGeoPdfViewport(putGeo, n + 1, pageH, mf0, idxCap, idxOpts)) geoPages++
-    if (putGeo) onProgress('GeoPDF: ' + geoPages + ' of ' + (n + 1) + ' map pages georeferenced.')
+    if (putGeo) onProgress(...P('progGeoPdfPages', { done: geoPages, n: n + 1 }))
     // 'secondPage' placement: dedicated legend pages after the index,
     // exactly like the single-map PDF export
     step({ done: n + 1, total: stepTotal, kind: 'index', page: 0, pageCount: n })
@@ -2122,7 +2168,7 @@ export async function renderSeries(
         )
         stepTotal = n + 1 + legendPages.length + 1
         for (let pi = 0; pi < legendPages.length; pi++) {
-            onProgress('Composing legend page ' + (pi + 1) + ' of ' + legendPages.length + '\u2026')
+            onProgress(...P('progLegendPage', { i: pi + 1, n: legendPages.length }))
             step({ done: n + 1 + pi, total: stepTotal, kind: 'legend', page: pi + 1, pageCount: legendPages.length })
             doc.addPage([pageW, pageH].sort((a, b) => a - b) as any, pageW >= pageH ? 'landscape' : 'portrait')
             pd.beginLayer(PAGE_LAYERS.legend)
@@ -2132,9 +2178,10 @@ export async function renderSeries(
         legendPageCount = legendPages.length
     }
     checkCancel()
-    onProgress('Saving PDF\u2026')
+    onProgress(...P('progSavingPdf'))
     step({ done: stepTotal - 1, total: stepTotal, kind: 'save', page: 0, pageCount: n })
     const blob: Blob = doc.output('blob')
+    abortCheck()
     const url = downloadBlob(blob, fileName)
     step({ done: stepTotal, total: stepTotal, kind: 'save', page: 0, pageCount: n })
     return {
@@ -2464,11 +2511,11 @@ async function captureMapHiRes(
         const s = capLimit / maxDim
         capW = Math.round(capW * s)
         capH = Math.round(capH * s)
-        onProgress('Map capture capped at ' + capLimit + ' px (' +
-            (capLimit === deviceCap
-                ? 'this device\u2019s memory limit'
-                : (maxImagePx > 0 && capLimit === maxImagePx ? 'settings limit' : 'graphics card limit')) +
-            '); effective ' + Math.round(capW / frameWIn) + ' DPI.')
+        onProgress(...P('progCaptureCapped', {
+            px: capLimit,
+            why: __t(capLimit === deviceCap ? 'progCapWhyDevice' : (maxImagePx > 0 && capLimit === maxImagePx ? 'progCapWhySettings' : 'progCapWhyGpu')),
+            dpi: Math.round(capW / frameWIn)
+        }))
     }
     const effectiveDpi = capW / frameWIn
 
@@ -2493,7 +2540,7 @@ async function captureMapHiRes(
 
     let tmp: MapView | null = null
     try {
-        onProgress('Rendering map at ' + Math.round(effectiveDpi) + ' DPI…')
+        onProgress(...P('progRenderingMap', { dpi: Math.round(effectiveDpi) }))
         const outSR = (opts.outputWkid && opts.outputWkid > 0)
             ? new SpatialReference({ wkid: opts.outputWkid })
             : liveView.spatialReference
@@ -2538,8 +2585,10 @@ async function captureMapHiRes(
         const hiddenSet = new Set(vectorHidden)
         await Promise.race([
             reactiveUtils.whenOnce(() => !!tmp && !tmp.updating),
-            new Promise(resolve => setTimeout(resolve, Number((opts as any).maxWaitMs) > 0 ? Number((opts as any).maxWaitMs) : 45000))
+            new Promise(resolve => setTimeout(resolve, Number((opts as any).maxWaitMs) > 0 ? Number((opts as any).maxWaitMs) : 45000)),
+            abortWaiter()
         ])
+        abortCheck()
         await new Promise(resolve => setTimeout(resolve, 600))
 
         // If the view is still drawing after the wait (slow services, big
@@ -2547,11 +2596,11 @@ async function captureMapHiRes(
         // anyway, but say so honestly on the result.
         let warning: string | undefined
         if (tmp.updating) {
-            warning = 'Some layers may not have finished drawing. Export again, or lower the DPI or max capture size.'
-            onProgress('Map is still drawing after 45 s; capturing anyway. ' + warning)
+            warning = __t('noteNotFinished')
+            onProgress(...P('progStillDrawing', { warning }))
         }
 
-        onProgress('Capturing map image…')
+        onProgress(...P('progCapturing'))
         let shot: any
         try {
             shot = await tmp.takeScreenshot({
@@ -2561,13 +2610,10 @@ async function captureMapHiRes(
                 quality: 95
             } as any)
         } catch (err: any) {
-            throw new Error('Map capture failed at ' + capW + ' x ' + capH + ' px' +
-                (err && err.message ? ' (' + err.message + ')' : '') +
-                '. Lower the DPI, or set a smaller Max map capture in settings.')
+            throw new Error(__t('errCaptureFailed', { w: capW, h: capH, detail: err && err.message ? ' (' + err.message + ')' : '' }))
         }
         if (!shot || !shot.dataUrl) {
-            throw new Error('Map capture returned no image at ' + capW + ' x ' + capH + ' px. ' +
-                'Lower the DPI, or set a smaller Max map capture in settings.')
+            throw new Error(__t('errCaptureEmpty', { w: capW, h: capH }))
         }
 
         // ---- symbol-true second pass -------------------------------------
@@ -2668,8 +2714,10 @@ async function captureMapHiRes(
                 if (centerPoint) { try { (tmp as any).center = centerPoint } catch (e) { /* keep */ } }
                 await Promise.race([
                     reactiveUtils.whenOnce(() => !!tmp && !tmp.updating),
-                    new Promise(resolve => setTimeout(resolve, 20000))
+                    new Promise(resolve => setTimeout(resolve, 20000)),
+                    abortWaiter()
                 ])
+                abortCheck()
                 await new Promise(r => setTimeout(r, 400))
             }
             return tmp.takeScreenshot({ width: capW, height: capH, ...shotOpts } as any)
@@ -2689,7 +2737,7 @@ async function captureMapHiRes(
             const needSymbolPass = symbolRatio > 1.05 && symbolLayers.length > 0 && !bigForDevice
             const needClampPass = clampNeeded && !bigForDevice
             if (needSymbolPass || needClampPass) {
-                onProgress(needClampPass ? 'Rendering imagery at print scale…' : 'Rendering symbols at print size…')
+                onProgress(...P(needClampPass ? 'progRenderImagery' : 'progRenderSymbols'))
                 // raster/imagery base at the clamped render scale (never below
                 // the finest LOD). When no clamp is needed this renders at
                 // viewScale into a capW container - the original sharp path.
@@ -2721,7 +2769,7 @@ async function captureMapHiRes(
                 }
             }
         } catch (e) {
-            onProgress('Print-scale pass failed; using the standard capture.')
+            onProgress(...P('progPrintScaleFailed'))
         }
 
         // second guard for the same transparency issue: if the API ignored
@@ -3331,7 +3379,7 @@ export async function collectEmptyLayerTitles (
                 let timer: any = null
                 const TIMED_OUT = {}
                 const n = await Promise.race([
-                    target.queryFeatureCount(q),
+                    target.queryFeatureCount(q, sigOpt()),
                     new Promise(resolve => { timer = setTimeout(() => resolve(TIMED_OUT), timeoutMs) })
                 ]).finally(() => { if (timer) clearTimeout(timer) })
                 mark(target.title, n === TIMED_OUT || !(Number(n) === 0))
@@ -3403,11 +3451,11 @@ async function applyLegendExtentFilter (
 ): Promise<LegendRow[]> {
     if (!rows.length || !ext) return rows
     try {
-        onProgress('Legend: checking which layers have features in the print area…')
+        onProgress(...P('progLegendChecking'))
         const { empty } = await collectEmptyLayerTitles(view, ext, view.spatialReference)
         if (!empty.size) return rows
         const out = filterLegendRowsByTitles(rows, empty)
-        if (out.length < rows.length) onProgress('Legend: hid ' + (rows.length - out.length) + ' row(s) with no features in the print area.')
+        if (out.length < rows.length) onProgress(...P('progLegendHidEmpty', { n: rows.length - out.length }))
         return out
     } catch (e) { return rows }
 }
@@ -3425,7 +3473,7 @@ export function estimatePrintedScale (view: MapView, frameWIn: number, frameHIn:
 }
 
 export async function buildLegendRows(view: MapView, maxItems: number, onProgress: RenderProgress, legendWidgetId?: string): Promise<LegendRow[]> {
-    onProgress('Building legend\u2026')
+    onProgress(...P('progBuildingLegend'))
     const coverageOf = (rows: LegendRow[]): number => {
         const items = rows.filter(r => r.kind === 'item')
         if (!items.length) return 0
@@ -3640,7 +3688,7 @@ async function urlToDataUrl(src: string): Promise<string | null> {
         p = (async () => {
             try {
                 const esriRequest = await esriRequestModule()
-                const res = await esriRequest(src, { responseType: 'blob' })
+                const res = await esriRequest(src, { responseType: 'blob', ...(sigOpt() || {}) })
                 const blob = res && res.data
                 if (!blob) return null
                 // ArcGIS Server reports failures as HTTP-200 JSON; an error
@@ -3677,7 +3725,8 @@ async function fetchRestLegend(serviceUrl: string, dpi: number = LEGEND_SWATCH_D
             const esriRequest = await esriRequestModule()
             const res = await esriRequest(serviceUrl.replace(/\/$/, '') + '/legend', {
                 query: { f: 'json', dpi },
-                responseType: 'json'
+                responseType: 'json',
+                ...(sigOpt() || {})
             })
             return res && res.data
         })()
@@ -5829,23 +5878,23 @@ export async function getPointProjector (
 /** Layer names for PDF optional content and SVG layer groups. Order of
  *  first use sets the order a reader lists them in. */
 export const PAGE_LAYERS = {
-    map: 'Map',
-    grid: 'Grid',
-    selection: 'Selection',
-    pageFeature: 'Page feature',
-    frame: 'Map frame',
-    overview: 'Overview map',
-    legend: 'Legend',
-    northScale: 'North arrow and scale bar',
+    get map () { return __t('layerMap') },
+    get grid () { return __t('layerGrid') },
+    get selection () { return __t('layerSelection') },
+    get pageFeature () { return __t('layerPageFeature') },
+    get frame () { return __t('layerFrame') },
+    get overview () { return __t('layerOverview') },
+    get legend () { return __t('layerLegend') },
+    get northScale () { return __t('layerNorthScale') },
     get text () { return __t("text") },
-    graphics: 'Graphics',
-    qr: 'QR code',
-    series: 'Map series'
-} as const
+    get graphics () { return __t('layerGraphics') },
+    get qr () { return __t('layerQr') },
+    get series () { return __t('layerSeries') }
+}
 
 export function getMapFrame(layout: PrintLayout): MapFrameEl {
     const mf = (layout.elements || []).find(e => e.type === 'mapFrame') as MapFrameEl
-    if (!mf) throw new Error('Layout has no map frame element. Re-import the .pagx.')
+    if (!mf) throw new Error(__t('errNoMapFrame'))
     return mf
 }
 
@@ -6201,7 +6250,7 @@ export async function composePage(
 
 function canvasRgba(canvas: HTMLCanvasElement): { data: Uint8ClampedArray, w: number, h: number } {
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas context unavailable.')
+    if (!ctx) throw new Error(__t('errCanvas'))
     return { data: ctx.getImageData(0, 0, canvas.width, canvas.height).data, w: canvas.width, h: canvas.height }
 }
 
@@ -6348,7 +6397,7 @@ function encodeEps(canvas: HTMLCanvasElement, pageWPt: number, pageHPt: number):
 async function gzipBlob(text: string): Promise<Blob> {
     const CS: any = (window as any).CompressionStream
     if (!CS) {
-        throw new Error('SVGZ requires a browser with CompressionStream (Chrome/Edge 80+). Use SVG instead.')
+        throw new Error(__t('errSvgz'))
     }
     const stream = new Blob([text]).stream().pipeThrough(new CS('gzip'))
     return await new Response(stream).blob()
@@ -6373,10 +6422,10 @@ function normalizeFontUrl(url: string): string {
     let host = ''
     try { host = new URL(u).hostname.toLowerCase() } catch (e) { host = '' }
     if (host === 'fonts.googleapis.com') {
-        throw new Error('That is a Google Fonts CSS link, which serves WOFF2 - PDF embedding needs a TTF file. Open the font in the github.com/google/fonts repository and use the Raw URL of the .ttf.')
+        throw new Error(__t('errFontGoogleCss'))
     }
     if (host === 'fonts.google.com') {
-        throw new Error('That is a Google Fonts page link, not a font file. Open the font in the github.com/google/fonts repository and use the Raw URL of the .ttf.')
+        throw new Error(__t('errFontGooglePage'))
     }
     return u
 }
@@ -6399,17 +6448,17 @@ async function fetchFontBuffer(rawUrl: string): Promise<ArrayBuffer> {
     const url = normalizeFontUrl(rawUrl)
     const hit = fontCache.get(url)
     if (hit) return hit
-    const resp = await fetch(url, { mode: 'cors' })
-    if (!resp.ok) throw new Error('Font download failed (' + resp.status + '): ' + url)
+    const resp = await fetch(url, { mode: 'cors', signal: curSignal() })
+    if (!resp.ok) throw new Error(__t('errFontDownload', { status: resp.status, url }))
     const buf = await resp.arrayBuffer()
     const kind = sniffFont(buf)
     if (kind !== 'ttf') {
         const why: Record<string, string> = {
-            'otf-cff': 'The URL returned an OTF (CFF outlines), which PDF embedding does not support - use the TTF version of the font.',
-            woff: 'The URL returned a WOFF file - use the raw .ttf instead.',
-            woff2: 'The URL returned a WOFF2 file (typical of Google Fonts CSS links) - use the raw .ttf, e.g. the Raw URL of the .ttf in github.com/google/fonts.',
+            'otf-cff': __t('errFontOtf'),
+            woff: __t('errFontWoff'),
+            woff2: __t('errFontWoff2'),
             text: __t("theUrlReturnedAWebPage"),
-            unknown: 'The URL did not return a recognizable font file.'
+            unknown: __t('errFontUnknown')
         }
         throw new Error(why[kind] + ' (' + url + ')')
     }
@@ -6473,7 +6522,7 @@ async function registerPdfFont(doc: jsPDF, name: string, url: string, boldUrl?: 
         try { (doc as any).setFont('helvetica', 'normal') } catch (e) { /* ignore */ }
     }
     if (!ok) {
-        throw new Error('jsPDF could not parse "' + name + '" (no unicode cmap). Some variable-font TTFs are not supported - use a static instance TTF (e.g. the files under static/ in github.com/google/fonts, or export a static TTF from the variable font).')
+        throw new Error(__t('errFontParse', { name }))
     }
 }
 
@@ -6527,7 +6576,7 @@ export function clipToView (r: { x: number, y: number, w: number, h: number }, v
  *  north arrow, scale bar, text, logos, QR, selection) is composed by the
  *  same composePage the export uses. Areas of the frame outside the screen
  *  show as gray. The overview inset is outlined, not captured. */
-export async function renderPagePreview (
+async function renderPagePreviewImpl (
     liveView: MapView,
     layout: PrintLayout,
     title: string,
@@ -6597,7 +6646,7 @@ export async function renderPagePreview (
     const canvas = document.createElement('canvas')
     canvas.width = fw; canvas.height = fh
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas 2D context unavailable.')
+    if (!ctx) throw new Error(__t('errCanvas'))
     ctx.fillStyle = '#e4e7eb'
     ctx.fillRect(0, 0, fw, fh)
     const vis = clipToView(frameScreen, vw, vh)
@@ -6747,7 +6796,7 @@ export async function planVectorLayers (
             const idx = slots.length
             slots.push(null)
             jobs.push((async () => {
-                const r = await queryVectorFeatures(l, el.resolved, el.labels, extent, outSR, offset, 20000)
+                const r = await queryVectorFeatures(l, el.resolved, el.labels, extent, outSR, offset, 20000, undefined, curSignal())
                 if (Array.isArray(r)) {
                     const vl: VectorLayerData = { id: String(l.id), title: String(l.title || l.id), opacity: Number(l.opacity) >= 0 ? Number(l.opacity) : 1, features: r, labels: el.labels ? el.labels.specs : [] }
                     // picture markers: every image must resolve, or the layer
@@ -6757,7 +6806,7 @@ export async function planVectorLayers (
                         const images: Record<string, string> = {}
                         for (const u of urls) {
                             const png = await pictureToPng(u)
-                            if (!png) { raster.push({ title: vl.title, reason: 'picture marker image' }); return }
+                            if (!png) { raster.push({ title: vl.title, reason: __t('whyPictureMarker') }); return }
                             images[u] = png
                         }
                         vl.images = images
@@ -6768,14 +6817,14 @@ export async function planVectorLayers (
                 }
             })())
         }
-        if (jobs.length && !(opts as any)._quietVector) onProgress('Vector layers: querying ' + jobs.length + ' layer(s)\u2026')
+        if (jobs.length && !(opts as any)._quietVector) onProgress(...P('progVectorQuery', { n: jobs.length }))
         await Promise.all(jobs)
         for (const sl of slots) if (sl) data.push(sl)
     } catch (e) { /* everything stays raster */ }
     return { data, raster }
 }
 
-export async function renderLayout(
+async function renderLayoutImpl(
     liveView: MapView,
     layout: PrintLayout,
     format: OutputFormat,
@@ -6786,7 +6835,7 @@ export async function renderLayout(
     onProgress: RenderProgress
 ): Promise<RenderResult> {
     if (format === 'aix') {
-        throw new Error('AIX is a proprietary format only Esri print services can generate. For Illustrator-editable vector output, use SVG.')
+        throw new Error(__t('errAix'))
     }
     let lastUrl = ''
     let lastSize = 0
@@ -6835,7 +6884,7 @@ export async function renderLayout(
         try {
             const before = rows.length
             const out = filterLegendRowsByScale(rows, collectLayerScaleRanges(liveView), scale)
-            if (out.length < before) onProgress('Legend: hid ' + (before - out.length) + ' row(s) not drawn at 1:' + Math.round(scale).toLocaleString(__locale()) + '.')
+            if (out.length < before) onProgress(...P('progLegendHidScale', { n: before - out.length, scale: Math.round(scale).toLocaleString(__locale()) }))
             return out
         } catch (e) { return rows }
     }
@@ -6877,7 +6926,7 @@ export async function renderLayout(
         const panel = computeLegendPanel(legendRows, mf, legendCfg2, otherBoxes)
         if (panel && panel.mapFrame.wIn > 1 && panel.mapFrame.hIn > 1 &&
             panel.box.wIn > 0.9 && panel.box.hIn > 0.9) {
-            onProgress('Placing legend panel beside the map...')
+            onProgress(...P('progLegendPanel'))
             const origFrame = { xIn: mf.xIn, yIn: mf.yIn, wIn: mf.wIn, hIn: mf.hIn }
             const mfBorder = (useLayout.elements || []).find(e => (e as LayoutElement).type === 'mapFrame') as MapFrameEl
             useLayout = {
@@ -6921,18 +6970,23 @@ export async function renderLayout(
         vectorPlan = await planVectorLayers(liveView, mf.wIn, mf.hIn, useLayout, options, onProgress)
         if (vectorPlan.data.length) options = { ...options, vectorExcludeIds: vectorPlan.data.map(v => v.id) }
     }
+    abortCheck()
     const cap = await captureMapHiRes(liveView, mf.wIn, mf.hIn, useLayout, maxImagePx, options, onProgress)
+    abortCheck()
     if (vectorPlan) {
         const hidden = new Set(cap.vectorHidden || [])
         const drawn = vectorPlan.data.filter(v => hidden.has(v.id))
-        for (const v of vectorPlan.data) if (!hidden.has(v.id)) vectorPlan.raster.push({ title: v.title, reason: 'could not be hidden in the capture' })
+        for (const v of vectorPlan.data) if (!hidden.has(v.id)) vectorPlan.raster.push({ title: v.title, reason: __t('whyNotHidden') })
         options = { ...options, vectorData: drawn }
         const nFeat = drawn.reduce((a, v) => a + v.features.length, 0)
         const why = vectorPlan.raster.map(r => r.title + ' (' + r.reason + ')').join(', ')
-        onProgress('Vector: ' + drawn.length + ' layer(s), ' + nFeat.toLocaleString(__locale()) + ' feature(s)' +
-            (vectorPlan.raster.length ? '; raster: ' + why : '') + '.')
+        onProgress(...P('progVectorDone', {
+            layers: drawn.length,
+            features: nFeat.toLocaleString(__locale()),
+            raster: vectorPlan.raster.length ? __t('progVectorRaster', { why }) : ''
+        }))
         if (vectorPlan.raster.length) {
-            cap.warning = (cap.warning ? cap.warning + ' ' : '') + 'Drawn as a picture instead of editable lines and shapes: ' + why + '.'
+            cap.warning = (cap.warning ? cap.warning + ' ' : '') + __t('noteRaster', { why })
         }
     }
     if (!panelPlacement) legendRows = await legendRowsPromise
@@ -6948,10 +7002,10 @@ export async function renderLayout(
     if (gCfg && gCfg.enabled && options.showGrid !== false && !options.mapOnly) {
         if (gCfg.type !== 'reference' && !cap.groundExtent && !cap.affine) {
             cap.warning = (cap.warning ? cap.warning + ' ' : '') +
-                'Grid skipped: the map extent could not be determined for this capture.'
-            onProgress('Grid skipped: no map extent.')
+                __t('noteGridNoExtent')
+            onProgress(...P('progGridSkipped'))
         } else if (gCfg.type === 'graticule' && cap.projection === 'projected') {
-            onProgress('Adding graticule (projecting coordinates)…')
+            onProgress(...P('progGraticuleProj'))
             try {
                 const capWkid = (options.outputWkid && options.outputWkid > 0) ? options.outputWkid : ((liveView.spatialReference as any)?.wkid || 4326)
                 const geomBuilt = await projectedGraticule(cap, getMapFrame(useLayout), gCfg, capWkid)
@@ -6959,17 +7013,17 @@ export async function renderLayout(
                     options = { ...options, gridGeomOverride: geomBuilt }
                 } else {
                     cap.warning = (cap.warning ? cap.warning + ' ' : '') +
-                        'Graticule produced no lines for this extent; try a smaller fixed interval.'
-                    onProgress('Graticule produced no lines for this extent.')
+                        __t('noteGraticuleNone')
+                    onProgress(...P('progGraticuleNone'))
                 }
             } catch (err: any) {
                 cap.warning = (cap.warning ? cap.warning + ' ' : '') +
-                    'Graticule unavailable: the projection engine failed to load.'
-                onProgress('Graticule unavailable: projection engine failed to load.')
+                    __t('noteGraticuleUnavail')
+                onProgress(...P('progGraticuleUnavail'))
             }
         } else {
-            onProgress(gCfg.type === 'reference' ? 'Adding reference grid…'
-                : (gCfg.type === 'graticule' ? 'Adding graticule…' : 'Adding measured grid…'))
+            onProgress(...P(gCfg.type === 'reference' ? 'progGridRef'
+                : (gCfg.type === 'graticule' ? 'progGridGraticule' : 'progGridMeasured')))
         }
     }
 
@@ -6979,7 +7033,7 @@ export async function renderLayout(
         const box = overviewBoxIn(mf, ovCfg)
         const mult = Number(ovCfg.scaleMultiplier) > 0 ? Number(ovCfg.scaleMultiplier) : 10
         const ovScale = Number(ovCfg.fixedScale) > 0 ? Number(ovCfg.fixedScale) : cap.printedScale * mult
-        onProgress('Rendering overview map at 1:' + Math.round(ovScale).toLocaleString(__locale()) + '…')
+        onProgress(...P('progOverviewScale', { scale: Math.round(ovScale).toLocaleString(__locale()) }))
         const ovCap = await captureMapHiRes(
             liveView, box.wIn, box.hIn,
             { ...useLayout, dpi: Math.min(useLayout.dpi || 96, 150) },
@@ -7005,7 +7059,8 @@ export async function renderLayout(
         }
     }
 
-    onProgress('Composing page…')
+    abortCheck()
+    onProgress(...P('progComposing'))
     const safeName = (fileName || 'map').replace(/[\\/:*?"<>|]+/g, '_')
     const outName = safeName + '.' + EXT[format]
 
@@ -7022,16 +7077,16 @@ export async function renderLayout(
         if (putGeo || layered) markPdf17(doc)
         pd.setFontFamily(options.fontFamily || 'sans')
         if (options.customFont) {
-            onProgress('Loading font ' + options.customFont.name + '…')
+            onProgress(...P('progLoadingFont', { name: options.customFont.name }))
             await registerPdfFont(doc, options.customFont.name, options.customFont.url, options.customFont.boldUrl)
             pd.setCustomFont(options.customFont.name)
         }
         await composePage(pd, useLayout, cap, legendRows, title, options)
         if (putGeo) {
             if (await addGeoPdfViewport(putGeo, 1, pageH, getMapFrame(useLayout), cap, options)) {
-                onProgress('GeoPDF: map frame georeferenced' + (cap.wkid ? ' (WKID ' + cap.wkid + ')' : '') + '.')
+                onProgress(...P('progGeoPdfFrame', { wkid: cap.wkid ? __t('progGeoPdfWkid', { wkid: cap.wkid }) : '' }))
             } else {
-                onProgress('GeoPDF skipped: the map corners could not be placed on the globe.')
+                onProgress(...P('progGeoPdfSkipped'))
             }
         }
         if (!options.mapOnly && options.includeLegend !== false && legendRows.length &&
@@ -7047,31 +7102,33 @@ export async function renderLayout(
                 (t, f) => { pd.setFont('normal', f); return pd.textWidth(t) }
             )
             for (let pi = 0; pi < legendPages.length; pi++) {
-                onProgress('Composing legend page ' + (pi + 1) + ' of ' + legendPages.length + '\u2026')
+                onProgress(...P('progLegendPage', { i: pi + 1, n: legendPages.length }))
                 doc.addPage([pageW, pageH].sort((a, b) => a - b) as any, pageW >= pageH ? 'landscape' : 'portrait')
                 pd.beginLayer(PAGE_LAYERS.legend)
                 await drawLegendPage(pd, useLayout.pageWidthIn, useLayout.pageHeightIn, legendPages[pi], useLayout.legend)
                 pd.endLayer()
             }
         }
-        if (layered) onProgress('PDF layers: ' + pd.layerNames().join(', ') + '.')
+        if (layered) onProgress(...P('progPdfLayers', { names: pd.layerNames().join(', ') }))
         const pdfBlob: Blob = doc.output('blob')
+        abortCheck()
         lastUrl = downloadBlob(pdfBlob, outName); lastSize = pdfBlob.size
     } else if (format === 'svg' || format === 'svgz') {
         const drawer = new SvgDrawer(pageW, pageH)
         if (options.pdfLayers !== false) drawer.enableLayers()
         drawer.setFontFamily(options.fontFamily || 'sans')
         if (options.customFont) {
-            onProgress('Loading font ' + options.customFont.name + '…')
+            onProgress(...P('progLoadingFont', { name: options.customFont.name }))
             await registerFontFace(options.customFont.name, options.customFont.url, options.customFont.boldUrl)
             drawer.setCustomFont(options.customFont.name)
         }
         await composePage(drawer, useLayout, cap, legendRows, title, options)
         const svgText = drawer.toSvg()
-        onProgress('Encoding ' + format.toUpperCase() + '…')
+        onProgress(...P('progEncoding', { format: format.toUpperCase() }))
         const blob = format === 'svg'
             ? new Blob([svgText], { type: 'image/svg+xml' })
             : await gzipBlob(svgText)
+        abortCheck()
         lastUrl = downloadBlob(blob, outName); lastSize = blob.size
     } else {
         let pageDpi = useLayout.dpi
@@ -7080,18 +7137,18 @@ export async function renderLayout(
         if (longEdgePx > CANVAS_CAP) {
             pageDpi = Math.floor(CANVAS_CAP / Math.max(useLayout.pageWidthIn, useLayout.pageHeightIn))
             if (memoryConstrainedDevice()) {
-                onProgress('Page raster capped at ' + CANVAS_CAP + ' px for this device\u2019s memory; ' + pageDpi + ' DPI.')
+                onProgress(...P('progPageCapped', { px: CANVAS_CAP, dpi: pageDpi }))
             }
         }
         const drawer = new CanvasDrawer(pageW, pageH, pageDpi)
         drawer.setFontFamily(options.fontFamily || 'sans')
         if (options.customFont) {
-            onProgress('Loading font ' + options.customFont.name + '…')
+            onProgress(...P('progLoadingFont', { name: options.customFont.name }))
             await registerFontFace(options.customFont.name, options.customFont.url, options.customFont.boldUrl)
             drawer.setCustomFont(options.customFont.name)
         }
         await composePage(drawer, useLayout, cap, legendRows, title, options)
-        onProgress('Encoding ' + format.toUpperCase() + '…')
+        onProgress(...P('progEncoding', { format: format.toUpperCase() }))
 
         let blob: Blob
         switch (format) {
@@ -7105,7 +7162,7 @@ export async function renderLayout(
                     : null)
                 break
             case 'eps': blob = encodeEps(drawer.canvas, pageW, pageH); break
-            default: throw new Error('Unsupported format: ' + format)
+            default: throw new Error(__t('errFormat', { format }))
         }
         // Google Earth (KMZ): package the MAP-ONLY raster with a doc.kml
         // GroundOverlay instead of downloading the bare image. The four map
@@ -7113,7 +7170,7 @@ export async function renderLayout(
         // drapes on the globe for ANY source coordinate system. Requires a
         // north-up capture with a known ground extent (forced above).
         if (options.googleEarthKmz && options.mapOnly && cap.affine) {
-            onProgress('Georeferencing for Google Earth…')
+            onProgress(...P('progGeoKmz'))
             const liveWkid = Number((liveView.spatialReference as any)?.wkid) || 0
             const capWkid = (options.outputWkid && options.outputWkid > 0) ? Number(options.outputWkid) : liveWkid
             // corners from the capture's affine: a rotated map yields a rotated
@@ -7126,9 +7183,10 @@ export async function renderLayout(
                 const imgName = 'overlay.' + (format === 'jpg' ? 'jpg' : 'png')
                 const kmz = buildKmzBlob(imgBytes, imgName, quad, title)
                 const kmzName = outName.replace(/\.[^.]+$/, '') + '.kmz'
-                onProgress('Packaging KMZ…')
+                onProgress(...P('progPackagingKmz'))
+                abortCheck()
                 lastUrl = downloadBlob(kmz, kmzName); lastSize = kmz.size
-                onProgress('Wrote KMZ for Google Earth (' + Math.round(kmz.size / 1024) + ' KB).')
+                onProgress(...P('progWroteKmz', { kb: Math.round(kmz.size / 1024) }))
                 return {
                     fileName: kmzName,
                     effectiveDpi: Math.round(cap.effectiveDpi),
@@ -7141,9 +7199,10 @@ export async function renderLayout(
             // Corner projection unavailable: fall through to a plain raster
             // download with a note rather than failing the export outright.
             cap.warning = (cap.warning ? cap.warning + ' ' : '') +
-                'Could not build the Google Earth KMZ (the coordinate system could not be projected to lat/long); exported the plain image instead.'
-            onProgress('KMZ unavailable: exported the plain image.')
+                __t('noteKmzFallback')
+            onProgress(...P('progKmzUnavail'))
         }
+        abortCheck()
         lastUrl = downloadBlob(blob, outName); lastSize = blob.size
         // Georeference a MAP-ONLY raster: the image is the map edge to edge,
         // so the capture's affine maps exactly onto the output pixels. Full
@@ -7154,14 +7213,14 @@ export async function renderLayout(
         // PNG/JPG/GIF get the world file + .prj instead.
         const embeddedGeoTiff = format === 'tiff' && options.georeference && options.mapOnly &&
             !!cap.affine && (options.georefWkid || 0) > 0
-        const rotNote = cap.rotation !== 0 ? ', rotated ' + (Math.round(cap.rotation * 100) / 100) + '\u00b0' : ''
+        const rotNote = cap.rotation !== 0 ? __t('progRotated', { deg: Math.round(cap.rotation * 100) / 100 }) : ''
         if (embeddedGeoTiff) {
-            onProgress('Wrote GeoTIFF (coordinate system embedded, EPSG:' + options.georefWkid + rotNote + ').')
+            onProgress(...P('progWroteGeoTiff', { epsg: options.georefWkid, rot: rotNote }))
         } else if (options.georeference && options.mapOnly && cap.affine && worldFileExt(format)) {
             const wf = emitGeoSidecars(outName, format,
                 affineRescale(cap.affine, cap.widthPx, cap.heightPx, drawer.canvas.width, drawer.canvas.height),
                 options.georefWkt)
-            if (wf) onProgress('Wrote world file ' + wf + (options.georefWkt ? ' + .prj' : '') + rotNote + '.')
+            if (wf) onProgress(...P('progWroteWorld', { name: wf + (options.georefWkt ? ' + .prj' : ''), rot: rotNote }))
         }
     }
 
@@ -7169,10 +7228,40 @@ export async function renderLayout(
         fileName: outName,
         effectiveDpi: Math.round(cap.effectiveDpi),
         warning: [cap.warning, (Number((options as any)._legendTruncated) || 0) > 0
-            ? 'Legend truncated: ' + (options as any)._legendTruncated + ' item(s) not shown. Additional pages (PDF) includes everything.'
+            ? __t('noteLegendTruncated', { n: (options as any)._legendTruncated })
             : ''].filter(Boolean).join(' \u00b7 ') || undefined,
         printedScale: Math.round(cap.printedScale),
         url: lastUrl || undefined,
         sizeKb: lastSize ? Math.round(lastSize / 1024) : undefined
     }
+}
+
+/** One export at a time: the export's AbortSignal is shared with the
+ *  helpers for the length of the run (see curSignal). */
+async function withExportSignal<T> (signal: AbortSignal | undefined, run: () => Promise<T>): Promise<T> {
+    // a stack, not one slot: a preview and an export may overlap, and each
+    // must take its own signal off when it ends, whatever order they end in
+    signalStack.push(signal)
+    try { return await run() } finally {
+        const at = signalStack.lastIndexOf(signal)
+        if (at >= 0) signalStack.splice(at, 1)
+    }
+}
+
+export function renderSeries (
+    ...args: Parameters<typeof renderSeriesImpl>
+): ReturnType<typeof renderSeriesImpl> {
+    return withExportSignal(args[6] && args[6].signal, () => renderSeriesImpl(...args))
+}
+
+export function renderLayout (
+    ...args: Parameters<typeof renderLayoutImpl>
+): ReturnType<typeof renderLayoutImpl> {
+    return withExportSignal(args[6] && args[6].signal, () => renderLayoutImpl(...args))
+}
+
+export function renderPagePreview (
+    ...args: Parameters<typeof renderPagePreviewImpl>
+): ReturnType<typeof renderPagePreviewImpl> {
+    return withExportSignal(args[3] && args[3].signal, () => renderPagePreviewImpl(...args))
 }

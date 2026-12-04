@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (큰 체재)",
         layout: "{layout}",
         bold: "+ 대담한",
+        setErrXml: "파일이 올바른 XML이 아닙니다.",
+        setErrXmlRoot: "Print Advanced 구성이 아닙니다(루트 요소 {root}을(를) 찾을 수 없음).",
+        setErrFontFamily: "이 입력에서 글꼴 패밀리를 읽을 수 없습니다.",
+        setErrRateLimit: "GitHub API 한도에 도달했습니다(네트워크당 시간당 60회). 잠시 기다리거나 TTF의 Raw URL을 아래 필드에 직접 붙여 넣으세요.",
+        setErrFontNotFound: "Google Fonts 저장소에서 \"{family}\"을(를) 찾을 수 없습니다.",
+        setErrNoTtf: "\"{family}\"에 대한 .ttf 파일을 찾을 수 없습니다.",
+        setFontVariableNote: "(가변 두께 TTF이므로 굵은 텍스트는 보통 두께로 인쇄됨)",
+        setFontImported: "{family}을(를) 가져왔습니다.{note} 고급 옵션의 글꼴 목록에 표시됩니다. 아직 없다면 앱을 저장하여 위젯을 다시 불러오세요.",
+        setFontImportedBold: "{family}을(를) 가져왔습니다(보통 및 굵게).{note} 고급 옵션의 글꼴 목록에 표시됩니다. 아직 없다면 앱을 저장하여 위젯을 다시 불러오세요.",
+        setErrReadFile: "{name}을(를) 읽을 수 없습니다.",
+        setErrImage: "해당 이미지를 읽을 수 없습니다.",
+        setErrImageFormat: "해당 이미지를 읽을 수 없습니다(지원되지 않는 형식?).",
         printAdvancedConfigVersion1: "PrintAdvancedConfig 버전=\"1\" ...>"
       })
     }

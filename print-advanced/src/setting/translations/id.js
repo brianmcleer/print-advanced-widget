@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (format besar)",
         layout: "{layout}",
         bold: "+ tebal",
+        setErrXml: "File bukan XML yang valid.",
+        setErrXmlRoot: "Ini bukan konfigurasi Print Advanced (elemen akar {root} tidak ditemukan).",
+        setErrFontFamily: "Tidak dapat membaca keluarga font dari input tersebut.",
+        setErrRateLimit: "Batas API GitHub tercapai (60 pencarian per jam per jaringan). Tunggu sebentar, atau tempel URL Raw TTF langsung ke kolom di bawah.",
+        setErrFontNotFound: "\"{family}\" tidak ditemukan di repositori Google Fonts.",
+        setErrNoTtf: "Tidak ada file .ttf untuk \"{family}\".",
+        setFontVariableNote: "(TTF dengan ketebalan variabel; teks tebal dicetak dengan ketebalan normal)",
+        setFontImported: "{family} diimpor.{note} Font muncul di daftar Font pada Opsi lanjutan. Jika belum ada, simpan aplikasi agar widget dimuat ulang.",
+        setFontImportedBold: "{family} diimpor (normal dan tebal).{note} Font muncul di daftar Font pada Opsi lanjutan. Jika belum ada, simpan aplikasi agar widget dimuat ulang.",
+        setErrReadFile: "Tidak dapat membaca {name}.",
+        setErrImage: "Tidak dapat membaca gambar itu.",
+        setErrImageFormat: "Tidak dapat membaca gambar itu (format tidak didukung?).",
         printAdvancedConfigVersion1: "PrintdevicedConfig versi = \"1\"... >"
       })
     }

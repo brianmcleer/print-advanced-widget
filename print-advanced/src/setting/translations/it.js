@@ -337,6 +337,18 @@ System.register([], function (e) {
         _24PtLargeFormats: "24 pt (grandi formati)",
         layout: "{layout}",
         bold: "+ in grassetto",
+        setErrXml: "Il file non è un XML valido.",
+        setErrXmlRoot: "Non è una configurazione di Print Advanced (elemento radice {root} non trovato).",
+        setErrFontFamily: "Impossibile leggere una famiglia di font da questo input.",
+        setErrRateLimit: "Raggiunto il limite dell'API di GitHub (60 ricerche all'ora per rete). Attendi un po' oppure incolla l'URL Raw del TTF direttamente nei campi qui sotto.",
+        setErrFontNotFound: "\"{family}\" non è stato trovato nel repository di Google Fonts.",
+        setErrNoTtf: "Nessun file .ttf trovato per \"{family}\".",
+        setFontVariableNote: "(TTF a peso variabile; il testo in grassetto si stampa con peso normale)",
+        setFontImported: "{family} importato.{note} Compare nell'elenco Font in Opzioni avanzate. Se non c'è ancora, salva l'app per ricaricare il widget.",
+        setFontImportedBold: "{family} importato (normale e grassetto).{note} Compare nell'elenco Font in Opzioni avanzate. Se non c'è ancora, salva l'app per ricaricare il widget.",
+        setErrReadFile: "Impossibile leggere {name}.",
+        setErrImage: "Impossibile leggere l'immagine.",
+        setErrImageFormat: "Impossibile leggere l'immagine (formato non supportato?).",
         printAdvancedConfigVersion1: "Versione config=\"1\"...>"
       })
     }

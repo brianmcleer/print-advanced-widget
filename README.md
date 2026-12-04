@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/github/license/brianmcleer/print-advanced-widget)](LICENSE) [![Release](https://img.shields.io/github/v/release/brianmcleer/print-advanced-widget?display_name=tag)](https://github.com/brianmcleer/print-advanced-widget/releases) [![Issues](https://img.shields.io/github/issues/brianmcleer/print-advanced-widget)](https://github.com/brianmcleer/print-advanced-widget/issues)
 
-Repository for the Print Advanced custom widget for ArcGIS Experience Builder Developer Edition (1.19 to 1.21, React 19).
+Repository for the Print Advanced custom widget for ArcGIS Experience Builder Developer Edition (1.19 to 1.22, React 19).
 
 Print Advanced reproduces an ArcGIS Pro layout (.pagx) in the browser and exports it with no print service required. An optional Esri print service path is included for server side layouts. For the full feature list and install steps, see the widget README in the `print-advanced` subfolder.
 
